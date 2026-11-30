@@ -1,0 +1,154 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Castle Escape</title>
+  <style>
+    body { background: #222; color: #eee; font-family: sans-serif; text-align: center; }
+    canvas { background: #000; }
+    #stats { white-space: pre-line; }
+  </style>
+</head>
+<body>
+  <h2>Castle Escape</h2>
+  <p>Arrows: move | U: undo | R: restart level | 1/2/3: cheat Sprint/Swim/Jump<br>
+     G/B/A/P: zombies Greedy/BFS/A*/Predictive | D/S: next restart makes a Deep/Shallow clone<br>
+     Stand on both levers to open the door, then both players go to the exit.</p>
+  <div id="lobby">
+    <input id="name" value="Player" maxlength="24">
+    <select id="character"></select>
+    <button id="join">Join</button>
+  </div>
+  <div>
+    <select id="preset">
+      <option value="">random levels</option>
+      <option>tutorial</option>
+      <option>arena</option>
+    </select>
+    <button id="newGame">New game</button>
+  </div>
+  <h3 id="info">Choose a character</h3>
+  <canvas id="canvas" width="768" height="512"></canvas>
+  <div id="stats"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    const ctx = $("canvas").getContext("2d");
+    const size = 32;
+    const connection = new signalR.HubConnectionBuilder().withUrl("/game").build();
+    let myId = 0;
+    let state = null;
+    let held = [];
+
+    const colors = {
+      Dungeon: { ".": "#8b7d6b", "#": "#333333" },
+      Crypt: { ".": "#7d8494", "#": "#2a2d3a" },
+      both: { " ": "#000000", "~": "#2f6fbf", "O": "#000000", "E": "#c9a227" }
+    };
+    const messages = {
+      WaitingForPlayers: "Waiting for the second player",
+      LevelComplete: "Level complete!",
+      Victory: "Victory! You escaped the castle!",
+      Defeat: "You lost! Press New game"
+    };
+    const keys = { ArrowUp: "Up", ArrowDown: "Down", ArrowLeft: "Left", ArrowRight: "Right" };
+    const actions = {
+      u: ["Undo"],
+      r: ["Restart"],
+      1: ["GivePower", "Sprint"],
+      2: ["GivePower", "Swim"],
+      3: ["GivePower", "Jump"],
+      g: ["SetZombieStrategy", "Greedy"],
+      b: ["SetZombieStrategy", "Bfs"],
+      a: ["SetZombieStrategy", "AStar"],
+      p: ["SetZombieStrategy", "Predictive"],
+      d: ["SetCloneMode", "Deep"],
+      s: ["SetCloneMode", "Shallow"]
+    };
+
+    function box(x, y, color, letter, scale) {
+      const gap = size * (1 - scale) / 2;
+      ctx.fillStyle = color;
+      ctx.fillRect(x * size + gap, y * size + gap, size * scale, size * scale);
+      ctx.fillStyle = "white";
+      ctx.fillText(letter, x * size + size / 2, y * size + size / 2);
+    }
+
+    function tileColor(symbol) {
+      if (symbol === "D") return state.doorOpen ? "#c9a46a" : "#6b3f1d";
+      return colors.both[symbol] || colors[state.theme][symbol];
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+      ctx.font = "16px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      state.rows.forEach((row, y) => {
+        for (let x = 0; x < row.length; x++) box(x, y, tileColor(row[x]), "", 0.96);
+      });
+      state.levers.forEach(l => box(l.x, l.y, l.info === "on" ? "#f2c94c" : "#7a6a3a", "L", 0.6));
+      state.items.forEach(i => box(i.x, i.y, "#7b3fa0", i.info, 0.6));
+      state.zombies.forEach(z => box(z.x, z.y, "#3c8c3c", "Z", 0.8));
+      state.players.forEach(p => box(p.x, p.y, p.id === myId ? "#c0392b" : "#d35400", p.name[0], 0.7));
+
+      $("info").textContent = messages[state.phase] || `Level ${state.level}/${state.maxLevel}`;
+      const players = state.players.map(p => `${p.name}: ${p.health}/${p.maxHealth} lives | ${p.score} points | ${p.powers || "no powers"}`);
+      $("stats").textContent = [...players, state.statistics, state.history.join(", ")].join("\n");
+    }
+
+    function sendDirection() {
+      connection.invoke("SetDirection", held.at(-1) || "None");
+    }
+
+    connection.on("state", s => { state = s; draw(); });
+    connection.on("event", e => console.log(e.type, e.playerId));
+    const connected = connection.start();
+
+    fetch("/api/characters").then(r => r.json()).then(list => {
+      for (const c of list) $("character").add(new Option(`${c.name} (${c.maxHealth} lives, speed ${c.baseMoveSpeed})`, c.id));
+    });
+
+    $("join").onclick = async () => {
+      try {
+        await connected;
+        myId = await connection.invoke("JoinGame", $("name").value, $("character").value);
+        $("lobby").hidden = true;
+      } catch (e) {
+        $("info").textContent = e.message;
+      }
+    };
+
+    $("newGame").onclick = () => {
+      fetch("/api/session?preset=" + $("preset").value, { method: "POST" });
+      $("newGame").blur();
+    };
+
+    document.addEventListener("keydown", e => {
+      if (!myId || e.repeat || e.ctrlKey) return;
+      const direction = keys[e.key];
+      const action = actions[e.key.toLowerCase()];
+      if (direction) {
+        held.push(direction);
+        sendDirection();
+      }
+      if (action) connection.invoke(...action);
+      if (direction) e.preventDefault();
+    });
+
+    document.addEventListener("keyup", e => {
+      if (!myId || !keys[e.key]) return;
+      held = held.filter(d => d !== keys[e.key]);
+      sendDirection();
+    });
+
+    // release all keys when the tab loses focus
+    window.addEventListener("blur", () => {
+      held = [];
+      if (myId) sendDirection();
+    });
+  </script>
+</body>
+</html>

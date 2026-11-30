@@ -1,0 +1,12 @@
+[
+  {"id": "level-1", "index": 1, "theme": "Dungeon", "obstacleCount": 2, "zombieCount": 1, "zombieTable": ["shambler"], "pickupCount": 4, "consumableTable": ["health-potion", "gold-coin", "ruby", "jump-boots", "sprint-elixir", "swim-fins"]},
+  {"id": "level-2", "index": 2, "theme": "Dungeon", "obstacleCount": 3, "zombieCount": 1, "zombieTable": ["shambler"], "pickupCount": 4, "consumableTable": ["health-potion", "gold-coin", "ruby", "jump-boots", "sprint-elixir", "swim-fins"]},
+  {"id": "level-3", "index": 3, "theme": "Dungeon", "obstacleCount": 3, "zombieCount": 2, "zombieTable": ["shambler", "hunter"], "pickupCount": 5, "consumableTable": ["health-potion", "gold-coin", "ruby", "jump-boots", "sprint-elixir", "swim-fins"]},
+  {"id": "level-4", "index": 4, "theme": "Dungeon", "obstacleCount": 4, "zombieCount": 2, "zombieTable": ["shambler", "hunter"], "pickupCount": 5, "consumableTable": ["health-potion", "gold-coin", "ruby", "jump-boots", "sprint-elixir", "swim-fins"]},
+  {"id": "level-5", "index": 5, "theme": "Dungeon", "obstacleCount": 4, "zombieCount": 3, "zombieTable": ["shambler", "hunter", "stalker"], "pickupCount": 6, "consumableTable": ["health-potion", "gold-coin", "ruby", "jump-boots", "sprint-elixir", "swim-fins"]},
+  {"id": "level-6", "index": 6, "theme": "Crypt", "obstacleCount": 4, "zombieCount": 3, "zombieTable": ["hunter", "tracker"], "pickupCount": 6, "consumableTable": ["health-potion", "gold-coin", "ruby", "jump-boots", "sprint-elixir", "swim-fins"]},
+  {"id": "level-7", "index": 7, "theme": "Crypt", "obstacleCount": 5, "zombieCount": 4, "zombieTable": ["hunter", "tracker", "stalker"], "pickupCount": 6, "consumableTable": ["health-potion", "gold-coin", "ruby", "jump-boots", "sprint-elixir", "swim-fins"]},
+  {"id": "level-8", "index": 8, "theme": "Crypt", "obstacleCount": 5, "zombieCount": 4, "zombieTable": ["hunter", "tracker", "stalker"], "pickupCount": 7, "consumableTable": ["health-potion", "gold-coin", "ruby", "jump-boots", "sprint-elixir", "swim-fins"]},
+  {"id": "level-9", "index": 9, "theme": "Crypt", "obstacleCount": 6, "zombieCount": 5, "zombieTable": ["shambler", "hunter", "tracker", "stalker"], "pickupCount": 7, "consumableTable": ["health-potion", "gold-coin", "ruby", "jump-boots", "sprint-elixir", "swim-fins"]},
+  {"id": "level-10", "index": 10, "theme": "Crypt", "obstacleCount": 6, "zombieCount": 5, "zombieTable": ["shambler", "hunter", "tracker", "stalker"], "pickupCount": 8, "consumableTable": ["health-potion", "gold-coin", "ruby", "jump-boots", "sprint-elixir", "swim-fins"]}
+]

@@ -1,0 +1,6 @@
+[
+  {"id": "shambler", "name": "Shambler", "speed": 1.5, "movementStrategy": "Greedy", "damage": 1, "attackCooldownSeconds": 1},
+  {"id": "hunter", "name": "Hunter", "speed": 2.0, "movementStrategy": "Bfs", "damage": 1, "attackCooldownSeconds": 1},
+  {"id": "tracker", "name": "Tracker", "speed": 2.0, "movementStrategy": "AStar", "damage": 1, "attackCooldownSeconds": 1},
+  {"id": "stalker", "name": "Stalker", "speed": 2.2, "movementStrategy": "Predictive", "damage": 1, "attackCooldownSeconds": 1}
+]

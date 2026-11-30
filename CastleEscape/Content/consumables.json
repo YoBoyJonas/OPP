@@ -1,0 +1,8 @@
+[
+  {"type": "Health", "id": "health-potion", "name": "Health Potion", "healthValue": 1, "spawnWeight": 2},
+  {"type": "Reward", "id": "gold-coin", "name": "Gold Coin", "scoreValue": 10, "spawnWeight": 6},
+  {"type": "Reward", "id": "ruby", "name": "Ruby", "scoreValue": 50, "spawnWeight": 1},
+  {"type": "Power", "id": "jump-boots", "name": "Jump Boots", "grant": {"power": "Jump", "durationSeconds": 10, "modifiers": {"jumpForceMultiplier": 1.2}}, "spawnWeight": 2},
+  {"type": "Power", "id": "sprint-elixir", "name": "Sprint Elixir", "grant": {"power": "Sprint", "durationSeconds": 10, "modifiers": {"moveSpeedMultiplier": 1.5}}, "spawnWeight": 2},
+  {"type": "Power", "id": "swim-fins", "name": "Swim Fins", "grant": {"power": "Swim", "durationSeconds": 10, "modifiers": {"swimSpeedMultiplier": 1.2}}, "spawnWeight": 2}
+]

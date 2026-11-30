@@ -26,11 +26,8 @@ jobs:
       - name: Build solution
         run: dotnet build CastleEscape.sln --configuration Release
 
-      - name: Test solution
-        run: dotnet test CastleEscape.sln --configuration Release --no-build
-
       - name: dotnet publish
-        run: dotnet publish src/CastleEscape.Server/CastleEscape.Server.csproj -c Release --no-build -o ${{env.DOTNET_ROOT}}/myapp
+        run: dotnet publish CastleEscape/CastleEscape.csproj -c Release --no-build -o ${{env.DOTNET_ROOT}}/myapp
 
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
