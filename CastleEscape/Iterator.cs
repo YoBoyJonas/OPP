@@ -1,6 +1,6 @@
 namespace CastleEscape;
 
-// ITERATOR: one interface for three data structures (2D array, list, hash set)
+// ITERATOR: one interface for two data structures (2D array, list)
 public interface IGameIterator<T>
 {
     bool HasNext();
@@ -63,28 +63,5 @@ public class ListIterator<T> : IGameIterator<T>
     {
         if (!HasNext()) throw new InvalidOperationException("No more elements");
         return _list[_index++];
-    }
-}
-
-// hash set: has no index, so it uses the set's own enumerator
-public class SetIterator<T> : IGameIterator<T>
-{
-    private HashSet<T>.Enumerator _enumerator;
-    private bool _hasNext;
-
-    public SetIterator(HashSet<T> set)
-    {
-        _enumerator = set.GetEnumerator();
-        _hasNext = _enumerator.MoveNext();
-    }
-
-    public bool HasNext() => _hasNext;
-
-    public T Next()
-    {
-        if (!HasNext()) throw new InvalidOperationException("No more elements");
-        var current = _enumerator.Current;
-        _hasNext = _enumerator.MoveNext();
-        return current;
     }
 }

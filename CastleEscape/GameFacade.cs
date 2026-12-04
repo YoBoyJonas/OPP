@@ -160,12 +160,7 @@ public class GameFacade
         var rows = new List<char[]>();
         for (int y = 0; y < world.Height; y++) rows.Add(new string(' ', world.Width).ToCharArray());
 
-        var tiles = new SetIterator<GridPos>(visible);
-        while (tiles.HasNext())
-        {
-            var pos = tiles.Next();
-            rows[pos.Y][pos.X] = world.SymbolAt(pos);
-        }
+        foreach (var pos in visible) rows[pos.Y][pos.X] = world.SymbolAt(pos);
         return rows.Select(row => new string(row)).ToList();
     }
 }
