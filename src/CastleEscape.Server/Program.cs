@@ -69,10 +69,17 @@ builder.Services.AddCors(options => options.AddDefaultPolicy(policy => policy
 
 // The Singleton owns its own lifetime; DI just hands out the same instance.
 builder.Services.AddSingleton(_ => ContentCatalog.Instance);
-builder.Services.AddSingleton<ILevelProvider>(sp => new LevelProvider(
-    sp.GetRequiredService<ContentCatalog>(),
-    sp.GetRequiredService<IOptions<GameOptions>>().Value,
-    sp.GetRequiredService<IOptions<GenerationOptions>>().Value));
+builder.Services.AddSingleton<ILevelProvider>(sp =>
+{
+    var catalog = sp.GetRequiredService<ContentCatalog>();
+    var game = sp.GetRequiredService<IOptions<GameOptions>>().Value;
+    var generation = sp.GetRequiredService<IOptions<GenerationOptions>>().Value;
+    var patterns = sp.GetRequiredService<IOptions<PatternOptions>>().Value;
+    var logger = sp.GetRequiredService<ILogger<SwitchingLevelProvider>>();
+    return new SwitchingLevelProvider(patterns, () => new LevelProvider(catalog, game, generation),
+        index => index >= 1 && index <= Math.Min(game.MaxLevel, catalog.Data.Levels.Count),
+        message => logger.LogInformation("{LevelProxyMessage}", message));
+});
 builder.Services.AddSingleton(sp => new SessionRegistry(
     sp.GetRequiredService<ContentCatalog>(),
     sp.GetRequiredService<ILevelProvider>(),

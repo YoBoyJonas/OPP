@@ -48,6 +48,12 @@ public sealed class DevController(DevActions dev) : ControllerBase
         return NoContent();
     }
 
+    [HttpGet("patterns/level-proxy-mode", Name = "DevGetLevelProxyMode")]
+    public ActionResult<CloneModeDto> GetLevelProxyMode() => Ok(dev.GetLevelProxyMode());
+
+    [HttpPut("patterns/level-proxy-mode", Name = "DevSetLevelProxyMode")]
+    public ActionResult<CloneModeDto> SetLevelProxyMode([FromBody] CloneModeDto request) => Ok(dev.SetLevelProxyMode(request.Mode));
+
     [HttpGet("patterns/prototype-clone-mode", Name = "DevGetCloneMode")]
     public ActionResult<CloneModeDto> GetCloneMode()
     {

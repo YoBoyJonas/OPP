@@ -92,6 +92,15 @@ public sealed class PatternsController : ControllerBase
         return Ok(Run("facade"));
     }
 
+    [HttpPost("state/demo", Name = "DemoState")]
+    public ActionResult<PatternDemoResponse> DemoState() => Ok(Run("state"));
+
+    [HttpPost("proxy/demo", Name = "DemoProxy")]
+    public ActionResult<PatternDemoResponse> DemoProxy([FromQuery] int iterations = 100) => Ok(Run("proxy", ("iterations", iterations)));
+
+    [HttpPost("memento/demo", Name = "DemoMemento")]
+    public ActionResult<PatternDemoResponse> DemoMemento() => Ok(Run("memento"));
+
     /// <summary>Runs a demo by key with the given options.</summary>
     private static PatternDemoResponse Run(string key, params (string Name, object? Value)[] options)
     {

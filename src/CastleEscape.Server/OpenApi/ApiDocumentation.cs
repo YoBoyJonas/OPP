@@ -131,7 +131,7 @@ public static class ApiDocumentation
                 + "the JSON SignalR sends."),
 
         // PatternsController
-        ["ListPatterns"] = new("All P1 patterns",
+        ["ListPatterns"] = new("All P1 and implemented P2 patterns",
             "Name, owner, the problem solved, the course requirement and how it is met, "
                 + "and the participants found in the code by the [DesignPattern] attribute."),
         ["GetPattern"] = new("One pattern",
@@ -174,6 +174,12 @@ public static class ApiDocumentation
             "Builds the subsystems once (registry, loop scheduler, content), then plays a full one-level game using only "
                 + "GameFacade: create, join, pick characters, walk both players onto the levers, through the door and onto the "
                 + "exits, to Victory. The same facade serves the hub and the REST endpoints."),
+
+        ["DemoState"] = new("State: session lifecycle", "Demonstrates lobby, loading, playing and terminal state transitions."),
+        ["DemoProxy"] = new("Proxy: switchable level providers", "Measures elapsed time and allocated bytes for direct and proxied calls."),
+        ["DemoMemento"] = new("Memento: restart and undo", "Restores a private snapshot with score, position, powers and timers."),
+        ["DevGetLevelProxyMode"] = new("Get active level proxy"),
+        ["DevSetLevelProxyMode"] = new("Switch active level proxy", "Protection, AddedFunctionality or LazyCreation. Takes effect on the next generation.", Errors: [Status400BadRequest]),
 
         // DiagnosticsController
         ["GetHealth"] = new("Server health",
