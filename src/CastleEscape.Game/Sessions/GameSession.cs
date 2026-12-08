@@ -331,26 +331,8 @@ public partial class GameSession
         var world = new WorldView(level, players);
         foreach (var zombie in level.Zombies)
         {
-            if (!zombie.IsMoving)
-            {
-                TryStartZombieStep(zombie, world);
-            }
-            if (zombie.Advance(zombie.Speed * seconds, out var leftover) && TryStartZombieStep(zombie, world))
-            {
-                zombie.Advance(Math.Min(leftover, 0.99), out _);
-            }
+            zombie.Update(world, seconds);
         }
-    }
-
-    private static bool TryStartZombieStep(ZombieEntity zombie, WorldView world)
-    {
-        var direction = zombie.Strategy.NextStep(zombie, world);
-        if (direction == Direction.None || !world.CanZombieEnter(zombie.Tile.Step(direction)))
-        {
-            return false;
-        }
-        zombie.BeginStep(direction);
-        return true;
     }
 
 
@@ -388,7 +370,7 @@ public partial class GameSession
         _announcedLevelVersion = _world.LevelVersion;
         SetPhase(SessionPhase.Playing);
 
-        var state = SnapshotMapper.ToTickState(Id, _messageSequence, _tick, Phase, _world.Level!, _slots);
+        var state = SnapshotMapper.ToTickState(Id, _messageSequence, _tick, Phase, _world.Level!, _slots, _options.ViewRadius);
         _lastState = state;
         _lastLevelStarted = SnapshotMapper.ToLevelStarted(Id, NextSeq(), _tick, _world.Level!, state);
         Send(ClientMethods.LevelStarted, _lastLevelStarted);
@@ -435,7 +417,7 @@ public partial class GameSession
 
     private void SendState()
     {
-        _lastState = SnapshotMapper.ToTickState(Id, NextSeq(), _tick, Phase, _world.Level!, _slots);
+        _lastState = SnapshotMapper.ToTickState(Id, NextSeq(), _tick, Phase, _world.Level!, _slots, _options.ViewRadius);
         Send(ClientMethods.StateUpdated, _lastState);
     }
 

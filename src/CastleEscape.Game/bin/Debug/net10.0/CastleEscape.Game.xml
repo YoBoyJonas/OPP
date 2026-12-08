@@ -173,6 +173,9 @@
         <member name="P:CastleEscape.Game.Configuration.GameOptions.GridHeight">
             <summary>Level height in tiles (LVL-2: at least 15).</summary>
         </member>
+        <member name="P:CastleEscape.Game.Configuration.GameOptions.ViewRadius">
+            <summary>Clients only get tiles and entities within this many tiles of a player (fog of war). 0 = whole map.</summary>
+        </member>
         <member name="P:CastleEscape.Game.Configuration.GameOptions.MaxLevel">
             <summary>Number of levels in a run (LVL-1).</summary>
         </member>
@@ -1055,6 +1058,18 @@
             Turns the runtime world into protocol DTOs. The only place that does so (seam for the P2 Visitor).
             </summary>
         </member>
+        <member name="M:CastleEscape.Game.Sessions.SnapshotMapper.ToTickState(System.Guid,System.Int64,System.Int64,CastleEscape.Contracts.SessionPhase,CastleEscape.Game.World.LevelState,System.Collections.Generic.IEnumerable{CastleEscape.Game.Sessions.PlayerSlot},System.Int32)">
+            <param name="viewRadius">Above 0, only what lies within this many tiles of a player is sent (fog of war).</param>
+        </member>
+        <member name="M:CastleEscape.Game.Sessions.SnapshotMapper.VisibleTiles(CastleEscape.Game.World.Grid,System.Collections.Generic.IEnumerable{CastleEscape.Game.World.GridPos},System.Int32)">
+            <summary>Every tile within the radius of any player (the 2D grid, walked by <see cref="T:CastleEscape.Game.World.GridRadiusIterator"/>).</summary>
+        </member>
+        <member name="M:CastleEscape.Game.Sessions.SnapshotMapper.InView``1(System.Collections.Generic.IReadOnlyList{``0},System.Collections.Generic.HashSet{CastleEscape.Game.World.GridPos})">
+            <summary>The entities standing on a visible tile (a list, walked by <see cref="T:CastleEscape.Game.World.ListIterator`1"/>); all of them without fog.</summary>
+        </member>
+        <member name="M:CastleEscape.Game.Sessions.SnapshotMapper.FogRows(CastleEscape.Game.World.Grid,System.Collections.Generic.HashSet{CastleEscape.Game.World.GridPos})">
+            <summary>Terrain rows with ' ' everywhere except the visible tiles (a hash set, walked by <see cref="T:CastleEscape.Game.World.SetIterator`1"/>).</summary>
+        </member>
         <member name="M:CastleEscape.Game.Sessions.SnapshotMapper.ToRows(CastleEscape.Game.World.LevelState)">
             <summary>The level as legend rows: terrain, with entity characters at their starting positions.</summary>
         </member>
@@ -1181,6 +1196,27 @@
         </member>
         <member name="M:CastleEscape.Game.World.ItemEntity.Apply(CastleEscape.Game.World.PlayerEntity,CastleEscape.Game.World.ItemEffectContext)">
             <summary>Applies the item's effect to the player who picked it up (COL-2).</summary>
+        </member>
+        <member name="T:CastleEscape.Game.World.IGameIterator`1">
+            <summary>Iterator pattern: one way to walk three different data structures (2D grid, list, hash set).</summary>
+        </member>
+        <member name="T:CastleEscape.Game.World.GridRadiusIterator">
+            <summary>Walks the grid's 2D tile array: in-bounds cells within <c>radius</c> of <c>center</c> (a circle), row by row.</summary>
+        </member>
+        <member name="M:CastleEscape.Game.World.GridRadiusIterator.#ctor(CastleEscape.Game.World.Grid,CastleEscape.Game.World.GridPos,System.Int32)">
+            <summary>Walks the grid's 2D tile array: in-bounds cells within <c>radius</c> of <c>center</c> (a circle), row by row.</summary>
+        </member>
+        <member name="T:CastleEscape.Game.World.ListIterator`1">
+            <summary>Walks a list by index (the level's zombies, items, levers).</summary>
+        </member>
+        <member name="M:CastleEscape.Game.World.ListIterator`1.#ctor(System.Collections.Generic.IReadOnlyList{`0})">
+            <summary>Walks a list by index (the level's zombies, items, levers).</summary>
+        </member>
+        <member name="T:CastleEscape.Game.World.SetIterator`1">
+            <summary>Walks a hash set (no index, so it steps the set's own enumerator).</summary>
+        </member>
+        <member name="M:CastleEscape.Game.World.SetIterator`1.#ctor(System.Collections.Generic.HashSet{`0})">
+            <summary>Walks a hash set (no index, so it steps the set's own enumerator).</summary>
         </member>
         <member name="M:CastleEscape.Game.World.LevelState.ShallowClone">
             <summary>Shares the grid, lists and entities with the original.</summary>
@@ -1362,6 +1398,24 @@
         </member>
         <member name="P:CastleEscape.Game.World.ZombieEntity.Strategy">
             <summary>How this zombie chases players right now. Starts as <see cref="P:CastleEscape.Game.World.ZombieEntity.MovementStrategy"/>; can be swapped at runtime.</summary>
+        </member>
+        <member name="M:CastleEscape.Game.World.ZombieEntity.Update(CastleEscape.Game.AI.WorldView,System.Double)">
+            <summary>Template Method: one tick of movement. The order is fixed; themes change it only through the hooks below.</summary>
+        </member>
+        <member name="M:CastleEscape.Game.World.ZombieEntity.OnContact(CastleEscape.Game.World.PlayerEntity,CastleEscape.Game.World.InteractionSettings,System.Collections.Generic.List{CastleEscape.Game.Events.GameEvent})">
+            <summary>Template Method: what happens when this zombie catches a player.</summary>
+        </member>
+        <member name="M:CastleEscape.Game.World.ZombieEntity.EffectiveSpeed(CastleEscape.Game.AI.WorldView)">
+            <summary>Hook: tiles per second for this tick.</summary>
+        </member>
+        <member name="M:CastleEscape.Game.World.ZombieEntity.DamageFor(CastleEscape.Game.World.PlayerEntity)">
+            <summary>Hook: lives taken on contact.</summary>
+        </member>
+        <member name="M:CastleEscape.Game.World.ZombieEntity.AfterHit(CastleEscape.Game.World.PlayerEntity)">
+            <summary>Hook: what the zombie does after hitting (default: back to its spawn tile, ZMB-3).</summary>
+        </member>
+        <member name="M:CastleEscape.Game.World.ZombieEntity.Message(CastleEscape.Game.World.PlayerEntity)">
+            <summary>Hook: the text of the life-lost event.</summary>
         </member>
     </members>
 </doc>

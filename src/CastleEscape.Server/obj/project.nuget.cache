@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "G4clPScvvYU=",
+  "dgSpecHash": "9CIpHyNdAeQ=",
   "success": true,
-  "projectFilePath": "/home/debian/Programing/OPP-main/src/CastleEscape.Server/CastleEscape.Server.csproj",
+  "projectFilePath": "C:\\Users\\Jonas\\Documents\\CastleEscape\\OPP\\src\\CastleEscape.Server\\CastleEscape.Server.csproj",
   "expectedPackageFiles": [
-    "/home/debian/.nuget/packages/microsoft.aspnetcore.openapi/10.0.13/microsoft.aspnetcore.openapi.10.0.13.nupkg.sha512",
-    "/home/debian/.nuget/packages/microsoft.openapi/2.12.2/microsoft.openapi.2.12.2.nupkg.sha512",
-    "/home/debian/.nuget/packages/scalar.aspnetcore/2.17.9/scalar.aspnetcore.2.17.9.nupkg.sha512"
+    "C:\\Users\\Jonas\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.13\\microsoft.aspnetcore.openapi.10.0.13.nupkg.sha512",
+    "C:\\Users\\Jonas\\.nuget\\packages\\microsoft.openapi\\2.12.2\\microsoft.openapi.2.12.2.nupkg.sha512",
+    "C:\\Users\\Jonas\\.nuget\\packages\\scalar.aspnetcore\\2.17.9\\scalar.aspnetcore.2.17.9.nupkg.sha512"
   ],
   "logs": []
 }

@@ -725,8 +725,9 @@
             <param name="Zombies">All zombies.</param>
             <param name="Items">Items still on the map.</param>
             <param name="Levers">All levers.</param>
+            <param name="VisibleRows">With a view radius: the terrain rows, ' ' for tiles no player can see (zombies, items and levers there are left out). Null when the whole map is visible.</param>
         </member>
-        <member name="M:CastleEscape.Contracts.Realtime.TickStateMessage.#ctor(System.Guid,System.Int64,System.Int64,CastleEscape.Contracts.SessionPhase,System.Int32,System.Boolean,CastleEscape.Contracts.Realtime.PlayerStateDto[],CastleEscape.Contracts.Realtime.ZombieStateDto[],CastleEscape.Contracts.Realtime.ItemStateDto[],CastleEscape.Contracts.Realtime.LeverStateDto[])">
+        <member name="M:CastleEscape.Contracts.Realtime.TickStateMessage.#ctor(System.Guid,System.Int64,System.Int64,CastleEscape.Contracts.SessionPhase,System.Int32,System.Boolean,CastleEscape.Contracts.Realtime.PlayerStateDto[],CastleEscape.Contracts.Realtime.ZombieStateDto[],CastleEscape.Contracts.Realtime.ItemStateDto[],CastleEscape.Contracts.Realtime.LeverStateDto[],System.String[])">
             <summary>Dynamic state, sent every tick while playing.</summary>
             <param name="SessionId">Session id.</param>
             <param name="Seq">Message sequence number.</param>
@@ -738,6 +739,7 @@
             <param name="Zombies">All zombies.</param>
             <param name="Items">Items still on the map.</param>
             <param name="Levers">All levers.</param>
+            <param name="VisibleRows">With a view radius: the terrain rows, ' ' for tiles no player can see (zombies, items and levers there are left out). Null when the whole map is visible.</param>
         </member>
         <member name="P:CastleEscape.Contracts.Realtime.TickStateMessage.SessionId">
             <summary>Session id.</summary>
@@ -768,6 +770,9 @@
         </member>
         <member name="P:CastleEscape.Contracts.Realtime.TickStateMessage.Levers">
             <summary>All levers.</summary>
+        </member>
+        <member name="P:CastleEscape.Contracts.Realtime.TickStateMessage.VisibleRows">
+            <summary>With a view radius: the terrain rows, ' ' for tiles no player can see (zombies, items and levers there are left out). Null when the whole map is visible.</summary>
         </member>
         <member name="T:CastleEscape.Contracts.Realtime.PlayerStateDto">
             <summary>A player in the tick state. <c>X</c>/<c>Y</c> are interpolated for smooth rendering.</summary>
