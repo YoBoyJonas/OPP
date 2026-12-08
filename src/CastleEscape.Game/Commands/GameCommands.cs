@@ -71,52 +71,27 @@ public sealed class StartStepCommand(long sequence, Guid playerId, Direction dir
     public void Undo(GameWorld world) => world.FindPlayer(playerId)!.CancelStep();
 }
 
-/// <summary>
-/// D8: the level from the start (a fresh prototype clone), lives and score back to the checkpoint.
-/// Undo resumes the level that was being played, with every player's lives, score and tile.
-/// Active powers are not brought back: that needs a snapshot of the power timers (the P2 Memento seam).
-/// </summary>
+/// <summary>Restarts from the checkpoint; undo restores the opaque Memento, including active powers.</summary>
+[CastleEscape.Game.Patterns.DesignPattern("Memento", "Caretaker")]
 public sealed class RestartLevelCommand(long sequence, Guid playerId) : IGameCommand
 {
-    private LevelState? _previousLevel;
-    private double _previousElapsed;
-    private readonly Dictionary<Guid, (int Lives, int Score, GridPos Tile)> _previousPlayers = [];
-
+    private GameWorld.IMemento? _previous;
     public Guid? PlayerId => playerId;
     public long Sequence => sequence;
     public string Name => "RestartLevel";
 
     public bool Execute(GameWorld world)
     {
-        if (world.Level is null || world.FindPlayer(playerId) is not { } requestedBy)
-        {
-            return false;
-        }
-
-        _previousLevel = world.Level;
-        _previousElapsed = world.LevelElapsed;
-        _previousPlayers.Clear();
-        foreach (var player in world.Players)
-        {
-            _previousPlayers[player.PlayerId] = (player.Lives, player.Score, player.Tile);
-            var (lives, score) = world.Checkpoint!.Players[player.PlayerId];
-            player.RestoreStats(lives, score);
-        }
-
-        world.StartOn(world.FreshCopy());
+        if (world.Level is null || world.FindPlayer(playerId) is not { } requestedBy) return false;
+        _previous = world.Save();
+        world.RestartFromCheckpoint();
         world.Events.Add(new LevelRestarted(playerId, $"{requestedBy.Name} restarted level {world.Level!.Index}.", world.Level.Index));
         return true;
     }
 
     public void Undo(GameWorld world)
     {
-        world.Resume(_previousLevel!, _previousElapsed);
-        foreach (var player in world.Players)
-        {
-            var (lives, score, tile) = _previousPlayers[player.PlayerId];
-            player.RestoreStats(lives, score);
-            player.ReturnTo(tile);
-        }
+        if (_previous is not null) world.Restore(_previous);
     }
 }
 

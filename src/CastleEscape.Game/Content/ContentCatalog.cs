@@ -6,16 +6,24 @@ namespace CastleEscape.Game.Content;
 /// All static game content: characters, items, combos, obstacles, zombie types and levels.
 /// Singleton: loaded once from <c>content/*.json</c> on first use of <see cref="Instance"/>,
 /// and shared (read-only) by every session, generator and endpoint.
-/// Not thread-safe: the server reads <see cref="Instance"/> once at startup, before any other thread.
+/// Thread-safe lazy initialization.
 /// </summary>
+[CastleEscape.Game.Patterns.DesignPattern("Singleton", "Singleton")]
 public sealed class ContentCatalog
 {
-    private static ContentCatalog? _instance;
+    private static int _instanceCreations;
+    private static readonly Lazy<ContentCatalog> _instance = new(Create);
+    public static int InstanceCreations => Volatile.Read(ref _instanceCreations);
 
     /// <summary>The one shared catalog, loaded on first access.</summary>
-    public static ContentCatalog Instance => _instance ??= Create();
+    public static ContentCatalog Instance => _instance.Value;
 
-    private static ContentCatalog Create() => new(ContentLoader.ReadDirectory(ContentLoader.DefaultDirectory));
+    private static ContentCatalog Create()
+    {
+        var result = new ContentCatalog(ContentLoader.ReadDirectory(ContentLoader.DefaultDirectory));
+        Interlocked.Increment(ref _instanceCreations);
+        return result;
+    }
 
     // Private: nobody outside can make a second catalog.
     private ContentCatalog(ContentData data) => Data = data;

@@ -6,6 +6,7 @@ using CastleEscape.Game.World;
 namespace CastleEscape.Game.Generation;
 
 /// <summary>Picks the theme factory and the builder for a level and lets the director build it.</summary>
+[CastleEscape.Game.Patterns.DesignPattern("Proxy", "RealSubject")]
 public class LevelProvider(ContentCatalog catalog, GameOptions game, GenerationOptions generation) : ILevelProvider
 {
     private readonly LevelDirector _director = new();

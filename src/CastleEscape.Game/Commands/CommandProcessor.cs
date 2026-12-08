@@ -9,6 +9,7 @@ namespace CastleEscape.Game.Commands;
 /// the tick runs them in sequence order (<see cref="ExecutePending"/>). The last <see cref="HistoryLimit"/>
 /// executed commands are kept so they can be listed and undone.
 /// </summary>
+[CastleEscape.Game.Patterns.DesignPattern("Command", "Invoker")]
 public sealed class CommandProcessor
 {
     public const int HistoryLimit = 100;
@@ -37,6 +38,8 @@ public sealed class CommandProcessor
         {
         }
     }
+
+    public void ClearHistory() => _history.Clear();
 
     /// <summary>Runs every queued command, lowest sequence first. Returns the ones that were applied.</summary>
     public List<IGameCommand> ExecutePending(GameWorld world, long tick)

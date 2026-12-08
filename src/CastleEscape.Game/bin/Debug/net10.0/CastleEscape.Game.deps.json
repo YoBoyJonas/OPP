@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "CastleEscape.Game/1.0.0": {
+        "dependencies": {
+          "CastleEscape.Contracts": "1.0.0"
+        },
+        "runtime": {
+          "CastleEscape.Game.dll": {}
+        }
+      },
+      "CastleEscape.Contracts/1.0.0": {
+        "runtime": {
+          "CastleEscape.Contracts.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "CastleEscape.Game/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "CastleEscape.Contracts/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

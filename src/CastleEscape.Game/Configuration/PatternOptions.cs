@@ -7,10 +7,15 @@ public enum CloneMode
     Shallow
 }
 
-/// <summary>Switches the lecturer may ask to flip at the defence, bound from the <c>Patterns</c> section.</summary>
+/// <summary>Active level provider proxy.</summary>
+public enum LevelProxyMode { Protection, AddedFunctionality, LazyCreation }
+
 public sealed class PatternOptions
 {
     public const string SectionName = "Patterns";
+
+    private volatile LevelProxyMode _levelProxyMode = LevelProxyMode.Protection;
+    public LevelProxyMode LevelProxyMode { get => _levelProxyMode; set => _levelProxyMode = value; }
 
     public CloneMode PrototypeCloneMode { get; set; } = CloneMode.Deep;
 }

@@ -2,6 +2,7 @@ using CastleEscape.Game.World;
 
 namespace CastleEscape.Game.Generation;
 
+[CastleEscape.Game.Patterns.DesignPattern("Proxy", "Subject")]
 public interface ILevelProvider
 {
     LevelState CreateLevel(int levelIndex, int seed);
