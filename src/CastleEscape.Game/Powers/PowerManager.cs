@@ -100,6 +100,15 @@ public sealed class PowerManager
         Rebuild();
     }
 
+    internal void RestoreSnapshot(IEnumerable<ActivePower> powers, IEnumerable<PowerCombo> combos)
+    {
+        _powers.Clear();
+        foreach (var power in powers) _powers[power.Power] = power.Copy();
+        _combos.Clear();
+        _combos.AddRange(combos);
+        Rebuild();
+    }
+
     public void Clear()
     {
         _powers.Clear();

@@ -66,6 +66,15 @@ public static class PatternCatalog
             "Two independent axes, kind of update (state or events) and delivery channel (SignalR or polling), would multiply into classes.",
             "At least 2 abstractions and 2 implementations; explain the difference from Strategy and Adapter.",
             "StateNotifier and EventNotifier (abstractions) over SignalRClientChannel and PollingBufferChannel (implementors): 2 + 2 classes cover all 4 combinations."),
+        new("state", "State", "Behavioral", "P2 (State, Proxy, Memento)",
+            "Session behaviour changes with the lifecycle.", "At least four states and a state diagram.",
+            "Eight concrete session states handle ticks and permissions."),
+        new("proxy", "Proxy", "Structural", "P2 (State, Proxy, Memento)",
+            "Control, log and defer access to the level generator.", "Three switchable proxy modes; time and allocation measurements.",
+            "SwitchingLevelProvider uses protection, logging and lazy creation; ProxyDemo measures all modes."),
+        new("memento", "Memento", "Behavioral", "P2 (State, Proxy, Memento)",
+            "Undo a restart without exposing the world's mutable data.", "Secure opaque snapshot and restoration.",
+            "GameWorld saves private WorldMemento snapshots; RestartLevelCommand holds only IMemento."),
     ];
 
     public static IEnumerable<string> Keys => Infos.Select(i => i.Key);

@@ -69,6 +69,14 @@ public abstract class MovableEntity(string id, GridPos tile) : Entity(id, tile)
         CancelStep();
     }
 
+    internal void RestoreMotion(GridPos tile, GridPos? next, double progress, Direction facing)
+    {
+        Tile = tile;
+        NextTile = next;
+        Progress = progress;
+        Facing = facing;
+    }
+
     /// <summary>Interpolated position for smooth rendering.</summary>
     public (double X, double Y) RenderPosition => NextTile is { } next
         ? (Tile.X + (next.X - Tile.X) * Progress, Tile.Y + (next.Y - Tile.Y) * Progress)

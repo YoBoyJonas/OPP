@@ -41,6 +41,16 @@ public sealed class DevActions(SessionRegistry registry, ContentCatalog catalog,
 
     public void SkipLevel(Guid sessionId) => registry.Get(sessionId).SkipLevel();
 
+    public CloneModeDto GetLevelProxyMode() => new(patterns.LevelProxyMode.ToString());
+
+    public CloneModeDto SetLevelProxyMode(string mode)
+    {
+        if (!Enum.TryParse<LevelProxyMode>(mode, true, out var parsed) || !Enum.IsDefined(parsed))
+            throw new GameException(GameErrorCode.InvalidRequest, "Unknown level proxy mode.");
+        patterns.LevelProxyMode = parsed;
+        return GetLevelProxyMode();
+    }
+
     public CloneModeDto GetCloneMode() => new(patterns.PrototypeCloneMode.ToString());
 
     /// <summary>Takes effect on the next level start or restart of every session.</summary>

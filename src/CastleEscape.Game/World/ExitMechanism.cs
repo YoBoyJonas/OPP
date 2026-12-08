@@ -12,6 +12,14 @@ public class ExitMechanism(LevelState level, DoorMode doorMode)
 {
     private readonly HashSet<Guid> _playersOnExit = [];
 
+    internal Guid[] CapturePlayersOnExit() => _playersOnExit.ToArray();
+
+    internal void RestorePlayersOnExit(IEnumerable<Guid> players)
+    {
+        _playersOnExit.Clear();
+        _playersOnExit.UnionWith(players);
+    }
+
     /// <summary>A lever is active while a player stands on it (D2).</summary>
     public void UpdateLevers(IReadOnlyList<PlayerEntity> players, List<GameEvent> events)
     {

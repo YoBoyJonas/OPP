@@ -83,6 +83,12 @@ public static class PatternDemoCatalog
 {
     public static IReadOnlyList<IPatternDemo> All { get; } =
     [
+        new SingletonDemo(),
+        new CommandDemo(),
+        new ObserverDemo(),
+        new StateDemo(),
+        new ProxyDemo(),
+        new MementoDemo(),
         new AdapterDemo(),
         new FactoryMethodDemo(),
         new PrototypeDemo(),

@@ -18,7 +18,8 @@ namespace CastleEscape.Game.Sessions;
 /// run at the start of the next tick. After every tick an immutable <see cref="Snapshot"/> is published for readers.
 /// </summary>
 [DesignPattern("Facade", "Subsystem")]
-public class GameSession
+[DesignPattern("State", "Context")]
+public partial class GameSession
 {
     private readonly object _gate = new();
     private readonly List<PlayerSlot> _slots = [];
@@ -63,7 +64,8 @@ public class GameSession
 
     public Guid Id { get; }
     public string JoinCode { get; }
-    public SessionPhase Phase { get; private set; } = SessionPhase.WaitingForPlayers;
+    private ISessionState _state = WaitingForPlayersState.Instance;
+    public SessionPhase Phase => _state.Phase;
     public DateTimeOffset CreatedAt { get; } = DateTimeOffset.UtcNow;
 
     /// <summary>Latest published state. Safe to read from any thread without locking.</summary>
@@ -71,7 +73,7 @@ public class GameSession
 
     public int MaxLevel => Math.Min(_options.MaxLevel, _catalog.Data.Levels.Count);
     public double TickSeconds => 1.0 / _options.TickRate;
-    public bool IsFinished => Phase is SessionPhase.Victory or SessionPhase.Defeat or SessionPhase.Aborted;
+    public bool IsFinished => _state.IsFinished;
 
 
     /// <summary>Adds a player (create or join). The second player moves the session to character select.</summary>
@@ -79,7 +81,7 @@ public class GameSession
     {
         lock (_gate)
         {
-            if (Phase != SessionPhase.WaitingForPlayers)
+            if (!_state.CanJoin)
             {
                 throw _slots.Count >= 2
                     ? new GameException(GameErrorCode.SessionFull, "This session already has two players.")
@@ -103,7 +105,7 @@ public class GameSession
     {
         lock (_gate)
         {
-            if (Phase is not (SessionPhase.WaitingForPlayers or SessionPhase.CharacterSelect))
+            if (!_state.CanSelectCharacter)
             {
                 throw new GameException(GameErrorCode.WrongPhase, $"Characters can't be changed in phase {Phase}.");
             }
@@ -196,7 +198,7 @@ public class GameSession
     {
         lock (_gate)
         {
-            if (Phase != SessionPhase.Playing)
+            if (!_state.CanPlay)
             {
                 throw new GameException(GameErrorCode.WrongPhase, $"Only a level being played can be skipped, not in phase {Phase}.");
             }
@@ -227,7 +229,7 @@ public class GameSession
     {
         lock (_gate)
         {
-            if (Phase != SessionPhase.Playing)
+            if (!_state.CanPlay)
             {
                 throw new GameException(GameErrorCode.WrongPhase, $"Commands can only be undone while playing, not in phase {Phase}.");
             }
@@ -278,36 +280,13 @@ public class GameSession
     }
 
 
-    /// <summary>Advances the session by one fixed step. All phase behaviour goes through this switch (seam for P2 State).</summary>
+    /// <summary>Advances the session by one fixed step. Phase behaviour is delegated to the current State object.</summary>
     public void Tick(double seconds)
     {
         lock (_gate)
         {
             _tick++;
-            switch (Phase)
-            {
-                case SessionPhase.LoadingLevel:
-                    _commands.DiscardPending();
-                    LoadLevel(_levelIndex);
-                    break;
-
-                case SessionPhase.Playing:
-                    TickPlaying(seconds);
-                    break;
-
-                case SessionPhase.LevelComplete:
-                    _commands.DiscardPending();
-                    _transitionLeft -= seconds;
-                    if (_transitionLeft <= 0)
-                    {
-                        AdvanceLevel();
-                    }
-                    break;
-
-                default: // WaitingForPlayers, CharacterSelect, Victory, Defeat, Aborted: nothing moves.
-                    _commands.DiscardPending();
-                    break;
-            }
+            _state.Tick(this, seconds);
 
             FlushEvents();
             _snapshot = BuildSnapshot();
@@ -393,6 +372,7 @@ public class GameSession
         {
             slot.Entity = new PlayerEntity(slot.PlayerId, slot.Name, _catalog.GetCharacter(slot.CharacterId!), level.StartTiles[slot.Slot - 1]);
         }
+        _commands.ClearHistory();
         _world.BeginLevel(level);
         AnnounceLevelIfReplaced();
         Emit(new Events.LevelStarted(null, $"Level {index} ({level.Theme}) started.", index, level.Theme));
@@ -435,7 +415,7 @@ public class GameSession
             return;
         }
         var previous = Phase;
-        Phase = phase;
+        _state = StateFor(phase);
         Emit(new PhaseChanged(null, $"{previous} -> {phase}", previous, phase));
         Send(ClientMethods.SessionUpdated, new SessionUpdatedMessage(Id, NextSeq(), _tick, SessionDto()));
     }
