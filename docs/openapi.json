@@ -513,6 +513,67 @@
         }
       }
     },
+    "/api/dev/patterns/level-proxy-mode": {
+      "get": {
+        "tags": [
+          "Dev"
+        ],
+        "summary": "Get active level proxy",
+        "operationId": "DevGetLevelProxyMode",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CloneModeDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Dev"
+        ],
+        "summary": "Switch active level proxy",
+        "description": "Protection, AddedFunctionality or LazyCreation. Takes effect on the next generation.",
+        "operationId": "DevSetLevelProxyMode",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CloneModeDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CloneModeDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/dev/patterns/prototype-clone-mode": {
       "get": {
         "tags": [
@@ -1122,7 +1183,7 @@
         "tags": [
           "Patterns"
         ],
-        "summary": "All P1 patterns",
+        "summary": "All P1 and implemented P2 patterns",
         "description": "Name, owner, the problem solved, the course requirement and how it is met, and the participants found in the code by the [DesignPattern] attribute.",
         "operationId": "ListPatterns",
         "responses": {
@@ -1535,6 +1596,87 @@
         "summary": "Facade: a whole game through GameFacade",
         "description": "Builds the subsystems once (registry, loop scheduler, content), then plays a full one-level game using only GameFacade: create, join, pick characters, walk both players onto the levers, through the door and onto the exits, to Victory. The same facade serves the hub and the REST endpoints.",
         "operationId": "DemoFacade",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatternDemoResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/patterns/state/demo": {
+      "post": {
+        "tags": [
+          "Patterns"
+        ],
+        "summary": "State: session lifecycle",
+        "description": "Demonstrates lobby, loading, playing and terminal state transitions.",
+        "operationId": "DemoState",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatternDemoResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/patterns/proxy/demo": {
+      "post": {
+        "tags": [
+          "Patterns"
+        ],
+        "summary": "Proxy: switchable level providers",
+        "description": "Measures elapsed time and allocated bytes for direct and proxied calls.",
+        "operationId": "DemoProxy",
+        "parameters": [
+          {
+            "name": "iterations",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32",
+              "default": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatternDemoResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/patterns/memento/demo": {
+      "post": {
+        "tags": [
+          "Patterns"
+        ],
+        "summary": "Memento: restart and undo",
+        "description": "Restores a private snapshot with score, position, powers and timers.",
+        "operationId": "DemoMemento",
         "responses": {
           "200": {
             "description": "OK",

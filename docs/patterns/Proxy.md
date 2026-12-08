@@ -1,0 +1,6 @@
+# Proxy (P2)
+`ILevelProvider` is Subject; `LevelProvider` is RealSubject; `ProtectionLevelProxy`, `LoggingLevelProxy`, `LazyLevelProxy` are proxies. `SwitchingLevelProvider` is registered in the server's DI and selects the mode on each level creation. The protection check limits valid level indices; it is not user authentication. Logging adds a message, virtual proxy defers constructing the provider. The switch never bypasses the index check.
+
+Run `dotnet run -c Release --project src/CastleEscape.PatternDemos -- proxy --iterations 100` for elapsed milliseconds and bytes allocated on the current thread. The program measures real construction of the same preset using each implementation, including the direct baseline. Warm-up is excluded; lazy cold-start behavior is printed separately. Allocated bytes are not peak or retained RAM. Repeat runs for reliable comparison. No measured results are included because the SDK was unavailable during editing.
+
+Runtime switch (dev tools enabled): `curl -X PUT http://localhost:5035/api/dev/patterns/level-proxy-mode -H 'Content-Type: application/json' -d '{"mode":"LazyCreation"}'`. Other values: Protection, AddedFunctionality. Keep dev tools private.
