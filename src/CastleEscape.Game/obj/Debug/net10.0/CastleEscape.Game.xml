@@ -1025,6 +1025,18 @@
         <member name="P:CastleEscape.Game.Sessions.GameWorld.Pristine">
             <summary>The level as it was built (the prototype); never played on.</summary>
         </member>
+        <member name="T:CastleEscape.Game.Sessions.MapMarkerVisitor">
+            <summary>
+            Stamps each visited entity's legend character onto the map rows. Used by
+            <see cref="M:CastleEscape.Game.Sessions.SnapshotMapper.ToRows(CastleEscape.Game.World.LevelState)"/>; a new map operation (statistics, scoring) is a new visitor, not a change to the entities.
+            </summary>
+        </member>
+        <member name="M:CastleEscape.Game.Sessions.MapMarkerVisitor.#ctor(System.Char[][])">
+            <summary>
+            Stamps each visited entity's legend character onto the map rows. Used by
+            <see cref="M:CastleEscape.Game.Sessions.SnapshotMapper.ToRows(CastleEscape.Game.World.LevelState)"/>; a new map operation (statistics, scoring) is a new visitor, not a change to the entities.
+            </summary>
+        </member>
         <member name="T:CastleEscape.Game.Sessions.PlayerMovement">
             <summary>
             MOV-1/MOV-3: each player steps tile by tile in their held direction, independently. Every step
@@ -1209,6 +1221,15 @@
         <member name="M:CastleEscape.Game.World.GridPos.DirectionTo(CastleEscape.Game.World.GridPos)">
             <summary>The direction of a neighbouring tile, or <c>None</c> if it is not adjacent.</summary>
         </member>
+        <member name="T:CastleEscape.Game.World.IEntityVisitor">
+            <summary>
+            Visitor pattern: one operation over the level's placed entities, written once per operation
+            instead of once per entity class. One <c>Visit</c> overload per element kind.
+            </summary>
+        </member>
+        <member name="T:CastleEscape.Game.World.IVisitableEntity">
+            <summary>An entity that lets a visitor in. Each implementer calls the <c>Visit</c> overload for its own type.</summary>
+        </member>
         <member name="T:CastleEscape.Game.World.InteractionSettings">
             <summary>Settings the interaction rules need.</summary>
         </member>
@@ -1265,6 +1286,9 @@
         </member>
         <member name="M:CastleEscape.Game.World.SetIterator`1.#ctor(System.Collections.Generic.HashSet{`0})">
             <summary>Walks a hash set (no index, so it steps the set's own enumerator).</summary>
+        </member>
+        <member name="M:CastleEscape.Game.World.LevelState.Accept(CastleEscape.Game.World.IEntityVisitor)">
+            <summary>Lets a visitor walk every item, lever and zombie, in that order.</summary>
         </member>
         <member name="M:CastleEscape.Game.World.LevelState.ShallowClone">
             <summary>Shares the grid, lists and entities with the original.</summary>

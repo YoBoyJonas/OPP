@@ -120,30 +120,15 @@ public static class SnapshotMapper
             }
         }
 
-        void Mark(GridPos pos, char c) => chars[pos.Y][pos.X] = c;
-        foreach (var item in level.Items) Mark(item.Tile, ItemChar(item));
-        foreach (var lever in level.Levers) Mark(lever.Tile, MapLegend.Lever);
-        foreach (var zombie in level.Zombies) Mark(zombie.SpawnTile, MapLegend.ZombieSpawn);
+        level.Accept(new MapMarkerVisitor(chars));   // items, levers and zombies are stamped by the visitor
         if (level.StartTiles.Count == 2)
         {
-            Mark(level.StartTiles[0], MapLegend.Player1Start);
-            Mark(level.StartTiles[1], MapLegend.Player2Start);
+            chars[level.StartTiles[0].Y][level.StartTiles[0].X] = MapLegend.Player1Start;
+            chars[level.StartTiles[1].Y][level.StartTiles[1].X] = MapLegend.Player2Start;
         }
 
         return chars.Select(r => new string(r)).ToArray();
     }
-
-    private static char ItemChar(ItemEntity item) => item.Kind switch
-    {
-        ConsumableKind.Health => MapLegend.HealthItem,
-        ConsumableKind.Reward => MapLegend.RewardItem,
-        _ => item.Definition.Grant?.Power switch
-        {
-            PowerType.Jump => MapLegend.JumpItem,
-            PowerType.Sprint => MapLegend.SprintItem,
-            _ => MapLegend.SwimItem,
-        },
-    };
 
     private static PlayerStateDto ToPlayerState(PlayerSlot slot, PlayerEntity p)
     {

@@ -9,8 +9,10 @@ namespace CastleEscape.Game.World;
 /// A zombie on the map. Chases the nearest player; returns to its spawn tile after contact (ZMB-3).
 /// Abstract product of the theme factories: each level theme has its own subclass.
 /// </summary>
-public abstract class ZombieEntity(string id, ZombieDefinition definition, GridPos spawn) : MovableEntity(id, spawn)
+public abstract class ZombieEntity(string id, ZombieDefinition definition, GridPos spawn) : MovableEntity(id, spawn), IVisitableEntity
 {
+    public void Accept(IEntityVisitor visitor) => visitor.Visit(this);
+
     public ZombieDefinition Definition { get; } = definition;
     public GridPos SpawnTile { get; } = spawn;
 
