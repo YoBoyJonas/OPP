@@ -75,6 +75,10 @@ public static class PatternCatalog
         new("memento", "Memento", "Behavioral", "P2 (State, Proxy, Memento)",
             "Undo a restart without exposing the world's mutable data.", "Secure opaque snapshot and restoration.",
             "GameWorld saves private WorldMemento snapshots; RestartLevelCommand holds only IMemento."),
+        new("chain-of-responsibility", "Chain of Responsibility", "Behavioral", "P2 (Chain of Responsibility)",
+            "A player step passes many independent checks (map edge, wall, door, powers, other players) that must stay ordered and easy to extend.",
+            "Chain of at least 4 handlers.",
+            "MovementRules passes a MoveRequest to BoundsHandler -> WallHandler -> DoorHandler -> AbilityHandler -> PlayerClaimHandler; the first refusal stops the chain."),    
     ];
 
     public static IEnumerable<string> Keys => Infos.Select(i => i.Key);

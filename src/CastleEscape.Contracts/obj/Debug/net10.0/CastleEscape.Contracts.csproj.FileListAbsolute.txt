@@ -25,3 +25,17 @@ C:\Users\Jonas\Documents\CastleEscape\OPP\src\CastleEscape.Contracts\obj\Debug\n
 C:\Users\Jonas\Documents\CastleEscape\OPP\src\CastleEscape.Contracts\obj\Debug\net10.0\CastleEscape.Contracts.xml
 C:\Users\Jonas\Documents\CastleEscape\OPP\src\CastleEscape.Contracts\obj\Debug\net10.0\CastleEscape.Contracts.pdb
 C:\Users\Jonas\Documents\CastleEscape\OPP\src\CastleEscape.Contracts\obj\Debug\net10.0\ref\CastleEscape.Contracts.dll
+C:\Users\isure\Desktop\OPP\src\CastleEscape.Contracts\bin\Debug\net10.0\CastleEscape.Contracts.deps.json
+C:\Users\isure\Desktop\OPP\src\CastleEscape.Contracts\bin\Debug\net10.0\CastleEscape.Contracts.dll
+C:\Users\isure\Desktop\OPP\src\CastleEscape.Contracts\bin\Debug\net10.0\CastleEscape.Contracts.pdb
+C:\Users\isure\Desktop\OPP\src\CastleEscape.Contracts\bin\Debug\net10.0\CastleEscape.Contracts.xml
+C:\Users\isure\Desktop\OPP\src\CastleEscape.Contracts\obj\Debug\net10.0\CastleEscape.Contracts.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\isure\Desktop\OPP\src\CastleEscape.Contracts\obj\Debug\net10.0\CastleEscape.Contracts.AssemblyInfoInputs.cache
+C:\Users\isure\Desktop\OPP\src\CastleEscape.Contracts\obj\Debug\net10.0\CastleEscape.Contracts.AssemblyInfo.cs
+C:\Users\isure\Desktop\OPP\src\CastleEscape.Contracts\obj\Debug\net10.0\CastleEscape.Contracts.csproj.CoreCompileInputs.cache
+C:\Users\isure\Desktop\OPP\src\CastleEscape.Contracts\obj\Debug\net10.0\CastleEscape.Contracts.sourcelink.json
+C:\Users\isure\Desktop\OPP\src\CastleEscape.Contracts\obj\Debug\net10.0\CastleEscape.Contracts.dll
+C:\Users\isure\Desktop\OPP\src\CastleEscape.Contracts\obj\Debug\net10.0\refint\CastleEscape.Contracts.dll
+C:\Users\isure\Desktop\OPP\src\CastleEscape.Contracts\obj\Debug\net10.0\CastleEscape.Contracts.xml
+C:\Users\isure\Desktop\OPP\src\CastleEscape.Contracts\obj\Debug\net10.0\CastleEscape.Contracts.pdb
+C:\Users\isure\Desktop\OPP\src\CastleEscape.Contracts\obj\Debug\net10.0\ref\CastleEscape.Contracts.dll

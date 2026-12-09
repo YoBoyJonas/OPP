@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CastleEscape.Game")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7ebec6945cd06262dd850969ecb1e8adb2636da4")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0da31e456b2d1b2a862208d802ea390a73ca993f")]
 [assembly: System.Reflection.AssemblyProductAttribute("CastleEscape.Game")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CastleEscape.Game")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
