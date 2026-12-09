@@ -83,6 +83,45 @@
         <member name="M:CastleEscape.Game.Commands.CommandProcessor.History">
             <summary>The recorded commands, oldest first.</summary>
         </member>
+        <member name="T:CastleEscape.Game.Commands.ConsoleContext">
+            <summary>What expressions need to build commands: who is typing, a sequence source and game data.</summary>
+        </member>
+        <member name="M:CastleEscape.Game.Commands.ConsoleContext.#ctor(System.Guid,System.Func{System.Int64},CastleEscape.Game.Content.ContentCatalog,CastleEscape.Game.Configuration.GameOptions)">
+            <summary>What expressions need to build commands: who is typing, a sequence source and game data.</summary>
+        </member>
+        <member name="T:CastleEscape.Game.Commands.IConsoleExpression">
+            <summary>A node of the parsed line. Interpreting it produces the commands it stands for.</summary>
+        </member>
+        <member name="T:CastleEscape.Game.Commands.MoveExpression">
+            <summary><c>move &lt;direction&gt;</c>: holds a direction key (<c>none</c> releases it).</summary>
+        </member>
+        <member name="M:CastleEscape.Game.Commands.MoveExpression.#ctor(CastleEscape.Contracts.Direction)">
+            <summary><c>move &lt;direction&gt;</c>: holds a direction key (<c>none</c> releases it).</summary>
+        </member>
+        <member name="T:CastleEscape.Game.Commands.GiveExpression">
+            <summary><c>give &lt;power&gt;</c>: a base power without an item.</summary>
+        </member>
+        <member name="M:CastleEscape.Game.Commands.GiveExpression.#ctor(CastleEscape.Contracts.PowerType)">
+            <summary><c>give &lt;power&gt;</c>: a base power without an item.</summary>
+        </member>
+        <member name="T:CastleEscape.Game.Commands.StrategyExpression">
+            <summary><c>strategy &lt;kind&gt;</c>: every zombie chases with this strategy.</summary>
+        </member>
+        <member name="M:CastleEscape.Game.Commands.StrategyExpression.#ctor(CastleEscape.Contracts.MovementStrategyKind)">
+            <summary><c>strategy &lt;kind&gt;</c>: every zombie chases with this strategy.</summary>
+        </member>
+        <member name="T:CastleEscape.Game.Commands.RestartExpression">
+            <summary><c>restart</c>: restarts the level from its checkpoint.</summary>
+        </member>
+        <member name="T:CastleEscape.Game.Commands.SequenceExpression">
+            <summary>Statements joined by <c>;</c>: interprets each child in order.</summary>
+        </member>
+        <member name="M:CastleEscape.Game.Commands.SequenceExpression.#ctor(System.Collections.Generic.IReadOnlyList{CastleEscape.Game.Commands.IConsoleExpression})">
+            <summary>Statements joined by <c>;</c>: interprets each child in order.</summary>
+        </member>
+        <member name="T:CastleEscape.Game.Commands.ConsoleParser">
+            <summary>Turns a typed line into an expression tree. Throws <see cref="T:CastleEscape.Game.Sessions.GameException"/> (InvalidRequest) on bad input.</summary>
+        </member>
         <member name="T:CastleEscape.Game.Commands.SetDirectionCommand">
             <summary>MOV-3: the direction key a player holds (None = released). Undo restores the previous key.</summary>
         </member>
@@ -937,6 +976,12 @@
         </member>
         <member name="M:CastleEscape.Game.Sessions.GameSession.Fail(System.String)">
             <summary>Ends the session after an unexpected error in its tick, telling the clients why.</summary>
+        </member>
+        <member name="M:CastleEscape.Game.Sessions.GameSession.RunConsoleLine(System.Guid,System.String)">
+            <summary>
+            Dev console: interprets a typed line (<c>"move right; give sprint"</c>) into commands and queues them for the next tick.
+            The whole line is parsed first, so a bad line queues nothing. Returns how many commands were queued.
+            </summary>
         </member>
         <member name="M:CastleEscape.Game.Sessions.GameSession.SetZombieStrategy(CastleEscape.Contracts.MovementStrategyKind)">
             <summary>Dev tools: every zombie of the current level chases with <paramref name="kind"/>, from the next tick (undoable).</summary>

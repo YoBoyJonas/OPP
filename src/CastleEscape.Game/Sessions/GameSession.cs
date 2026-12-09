@@ -188,7 +188,27 @@ public partial class GameSession
 
     public void RequestRestart(Guid playerId) =>
         _commands.Enqueue(new RestartLevelCommand(_commands.NextSequence(), playerId));
-
+    
+    /// <summary>
+    /// Dev console: interprets a typed line (<c>"move right; give sprint"</c>) into commands and queues them for the next tick.
+    /// The whole line is parsed first, so a bad line queues nothing. Returns how many commands were queued.
+    /// </summary>
+    public int RunConsoleLine(Guid playerId, string? line)
+    {
+        lock (_gate)
+        {
+            GetSlot(playerId);
+        }
+        var commands = ConsoleParser.Parse(line)
+            .Interpret(new ConsoleContext(playerId, _commands.NextSequence, _catalog, _options))
+            .ToList();
+        foreach (var command in commands)
+        {
+            _commands.Enqueue(command);
+        }
+        return commands.Count;
+    }
+    
     /// <summary>Dev tools: every zombie of the current level chases with <paramref name="kind"/>, from the next tick (undoable).</summary>
     public void SetZombieStrategy(MovementStrategyKind kind) =>
         _commands.Enqueue(new SetZombieStrategyCommand(_commands.NextSequence(), kind));
