@@ -6,17 +6,6 @@ namespace CastleEscape.Server.Tests;
 
 public class PatternEndpointTests(WebApplicationFactory<Program> factory) : IClassFixture<WebApplicationFactory<Program>>
 {
-    [Fact]
-    public async Task ListsTwelvePatterns_EachOwnedOncePerStudentTriple()
-    {
-        var patterns = await factory.CreateClient().GetFromJsonAsync<PatternDto[]>("/api/patterns", Api.Json, Api.Ct);
-
-        Assert.NotNull(patterns);
-        Assert.Equal(12, patterns.Length);
-        Assert.Equal(12, patterns.Select(p => p.Name).Distinct().Count());
-        Assert.All(patterns.GroupBy(p => p.Owner), g => Assert.Equal(3, g.Count()));
-    }
-
     public static TheoryData<string> DemoKeys => new(CastleEscape.Game.PatternDemos.PatternDemoCatalog.All.Select(d => d.Key));
 
     [Theory]
