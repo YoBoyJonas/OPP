@@ -83,6 +83,45 @@
         <member name="M:CastleEscape.Game.Commands.CommandProcessor.History">
             <summary>The recorded commands, oldest first.</summary>
         </member>
+        <member name="T:CastleEscape.Game.Commands.ConsoleContext">
+            <summary>What expressions need to build commands: who is typing, a sequence source and game data.</summary>
+        </member>
+        <member name="M:CastleEscape.Game.Commands.ConsoleContext.#ctor(System.Guid,System.Func{System.Int64},CastleEscape.Game.Content.ContentCatalog,CastleEscape.Game.Configuration.GameOptions)">
+            <summary>What expressions need to build commands: who is typing, a sequence source and game data.</summary>
+        </member>
+        <member name="T:CastleEscape.Game.Commands.IConsoleExpression">
+            <summary>A node of the parsed line. Interpreting it produces the commands it stands for.</summary>
+        </member>
+        <member name="T:CastleEscape.Game.Commands.MoveExpression">
+            <summary><c>move &lt;direction&gt;</c>: holds a direction key (<c>none</c> releases it).</summary>
+        </member>
+        <member name="M:CastleEscape.Game.Commands.MoveExpression.#ctor(CastleEscape.Contracts.Direction)">
+            <summary><c>move &lt;direction&gt;</c>: holds a direction key (<c>none</c> releases it).</summary>
+        </member>
+        <member name="T:CastleEscape.Game.Commands.GiveExpression">
+            <summary><c>give &lt;power&gt;</c>: a base power without an item.</summary>
+        </member>
+        <member name="M:CastleEscape.Game.Commands.GiveExpression.#ctor(CastleEscape.Contracts.PowerType)">
+            <summary><c>give &lt;power&gt;</c>: a base power without an item.</summary>
+        </member>
+        <member name="T:CastleEscape.Game.Commands.StrategyExpression">
+            <summary><c>strategy &lt;kind&gt;</c>: every zombie chases with this strategy.</summary>
+        </member>
+        <member name="M:CastleEscape.Game.Commands.StrategyExpression.#ctor(CastleEscape.Contracts.MovementStrategyKind)">
+            <summary><c>strategy &lt;kind&gt;</c>: every zombie chases with this strategy.</summary>
+        </member>
+        <member name="T:CastleEscape.Game.Commands.RestartExpression">
+            <summary><c>restart</c>: restarts the level from its checkpoint.</summary>
+        </member>
+        <member name="T:CastleEscape.Game.Commands.SequenceExpression">
+            <summary>Statements joined by <c>;</c>: interprets each child in order.</summary>
+        </member>
+        <member name="M:CastleEscape.Game.Commands.SequenceExpression.#ctor(System.Collections.Generic.IReadOnlyList{CastleEscape.Game.Commands.IConsoleExpression})">
+            <summary>Statements joined by <c>;</c>: interprets each child in order.</summary>
+        </member>
+        <member name="T:CastleEscape.Game.Commands.ConsoleParser">
+            <summary>Turns a typed line into an expression tree. Throws <see cref="T:CastleEscape.Game.Sessions.GameException"/> (InvalidRequest) on bad input.</summary>
+        </member>
         <member name="T:CastleEscape.Game.Commands.SetDirectionCommand">
             <summary>MOV-3: the direction key a player holds (None = released). Undo restores the previous key.</summary>
         </member>
@@ -614,6 +653,9 @@
         <member name="T:CastleEscape.Game.PatternDemos.BridgeDemo.CountingChannel">
             <summary>A third channel, written for this demo in a few lines: it only counts what it receives.</summary>
         </member>
+        <member name="T:CastleEscape.Game.PatternDemos.ChainOfResponsibilityDemo">
+            <summary>Chain of Responsibility requirement: at least 4 handlers. Probes the real player movement chain.</summary>
+        </member>
         <member name="T:CastleEscape.Game.PatternDemos.DecoratorDemo">
             <summary>Decorator requirement: at least 3 decoration levels.</summary>
         </member>
@@ -935,6 +977,12 @@
         <member name="M:CastleEscape.Game.Sessions.GameSession.Fail(System.String)">
             <summary>Ends the session after an unexpected error in its tick, telling the clients why.</summary>
         </member>
+        <member name="M:CastleEscape.Game.Sessions.GameSession.RunConsoleLine(System.Guid,System.String)">
+            <summary>
+            Dev console: interprets a typed line (<c>"move right; give sprint"</c>) into commands and queues them for the next tick.
+            The whole line is parsed first, so a bad line queues nothing. Returns how many commands were queued.
+            </summary>
+        </member>
         <member name="M:CastleEscape.Game.Sessions.GameSession.SetZombieStrategy(CastleEscape.Contracts.MovementStrategyKind)">
             <summary>Dev tools: every zombie of the current level chases with <paramref name="kind"/>, from the next tick (undoable).</summary>
         </member>
@@ -976,6 +1024,18 @@
         </member>
         <member name="P:CastleEscape.Game.Sessions.GameWorld.Pristine">
             <summary>The level as it was built (the prototype); never played on.</summary>
+        </member>
+        <member name="T:CastleEscape.Game.Sessions.MapMarkerVisitor">
+            <summary>
+            Stamps each visited entity's legend character onto the map rows. Used by
+            <see cref="M:CastleEscape.Game.Sessions.SnapshotMapper.ToRows(CastleEscape.Game.World.LevelState)"/>; a new map operation (statistics, scoring) is a new visitor, not a change to the entities.
+            </summary>
+        </member>
+        <member name="M:CastleEscape.Game.Sessions.MapMarkerVisitor.#ctor(System.Char[][])">
+            <summary>
+            Stamps each visited entity's legend character onto the map rows. Used by
+            <see cref="M:CastleEscape.Game.Sessions.SnapshotMapper.ToRows(CastleEscape.Game.World.LevelState)"/>; a new map operation (statistics, scoring) is a new visitor, not a change to the entities.
+            </summary>
         </member>
         <member name="T:CastleEscape.Game.Sessions.PlayerMovement">
             <summary>
@@ -1161,6 +1221,15 @@
         <member name="M:CastleEscape.Game.World.GridPos.DirectionTo(CastleEscape.Game.World.GridPos)">
             <summary>The direction of a neighbouring tile, or <c>None</c> if it is not adjacent.</summary>
         </member>
+        <member name="T:CastleEscape.Game.World.IEntityVisitor">
+            <summary>
+            Visitor pattern: one operation over the level's placed entities, written once per operation
+            instead of once per entity class. One <c>Visit</c> overload per element kind.
+            </summary>
+        </member>
+        <member name="T:CastleEscape.Game.World.IVisitableEntity">
+            <summary>An entity that lets a visitor in. Each implementer calls the <c>Visit</c> overload for its own type.</summary>
+        </member>
         <member name="T:CastleEscape.Game.World.InteractionSettings">
             <summary>Settings the interaction rules need.</summary>
         </member>
@@ -1217,6 +1286,9 @@
         </member>
         <member name="M:CastleEscape.Game.World.SetIterator`1.#ctor(System.Collections.Generic.HashSet{`0})">
             <summary>Walks a hash set (no index, so it steps the set's own enumerator).</summary>
+        </member>
+        <member name="M:CastleEscape.Game.World.LevelState.Accept(CastleEscape.Game.World.IEntityVisitor)">
+            <summary>Lets a visitor walk every item, lever and zombie, in that order.</summary>
         </member>
         <member name="M:CastleEscape.Game.World.LevelState.ShallowClone">
             <summary>Shares the grid, lists and entities with the original.</summary>
@@ -1281,14 +1353,59 @@
         <member name="P:CastleEscape.Game.World.MovableEntity.RenderPosition">
             <summary>Interpolated position for smooth rendering.</summary>
         </member>
+        <member name="T:CastleEscape.Game.World.MovementChain.MoveHandler">
+            <summary>
+            Handler of the Chain of Responsibility: refuses the move itself or passes it to the next handler.
+            The end of the chain allows the move.
+            </summary>
+        </member>
+        <member name="M:CastleEscape.Game.World.MovementChain.MoveHandler.SetNext(CastleEscape.Game.World.MovementChain.MoveHandler)">
+            <summary>Links the next handler and returns it, so a chain can be written fluently.</summary>
+        </member>
+        <member name="M:CastleEscape.Game.World.MovementChain.MoveHandler.Check(CastleEscape.Game.World.MovementChain.MoveRequest)">
+            <summary>Returns a rejection to stop the chain, or null to pass the request on.</summary>
+        </member>
+        <member name="T:CastleEscape.Game.World.MovementChain.BoundsHandler">
+            <summary>1. COL-1: the target must be on the map.</summary>
+        </member>
+        <member name="T:CastleEscape.Game.World.MovementChain.WallHandler">
+            <summary>2. Walls are never walkable.</summary>
+        </member>
+        <member name="T:CastleEscape.Game.World.MovementChain.DoorHandler">
+            <summary>3. A door blocks until the exit mechanism has opened it.</summary>
+        </member>
+        <member name="T:CastleEscape.Game.World.MovementChain.AbilityHandler">
+            <summary>4. The player's current abilities (decorated by powers) must allow this terrain.</summary>
+        </member>
+        <member name="T:CastleEscape.Game.World.MovementChain.PlayerClaimHandler">
+            <summary>5. D7: never share a tile, never enter a tile another player stands on or steps into.</summary>
+        </member>
+        <member name="T:CastleEscape.Game.World.MovementChain.MoveChain">
+            <summary>Builds the player movement chain in its fixed order.</summary>
+        </member>
+        <member name="T:CastleEscape.Game.World.MovementChain.MoveRequest">
+            <summary>Everything a handler needs to judge "may this player enter that tile?".</summary>
+        </member>
+        <member name="M:CastleEscape.Game.World.MovementChain.MoveRequest.#ctor(CastleEscape.Game.World.PlayerEntity,CastleEscape.Game.World.GridPos,CastleEscape.Game.World.LevelState,System.Collections.Generic.IReadOnlyCollection{CastleEscape.Game.World.GridPos})">
+            <summary>Everything a handler needs to judge "may this player enter that tile?".</summary>
+        </member>
+        <member name="T:CastleEscape.Game.World.MovementChain.MoveDecision">
+            <summary>Outcome of the chain: allowed, or which handler refused and why.</summary>
+        </member>
+        <member name="M:CastleEscape.Game.World.MovementChain.MoveDecision.#ctor(System.Boolean,System.String,System.String)">
+            <summary>Outcome of the chain: allowed, or which handler refused and why.</summary>
+        </member>
         <member name="T:CastleEscape.Game.World.MovementRules">
             <summary>
             Every "may this entity enter that tile?" check (COL-1, COL-4, MOV-1, MOV-2, D7) in one place.
-            Seam for the P2 Chain of Responsibility.
+            Player entry is a Chain of Responsibility (<see cref="T:CastleEscape.Game.World.MovementChain.MoveChain"/>).
             </summary>
         </member>
         <member name="M:CastleEscape.Game.World.MovementRules.CanPlayerEnter(CastleEscape.Game.World.PlayerEntity,CastleEscape.Game.World.GridPos,CastleEscape.Game.World.LevelState,System.Collections.Generic.IReadOnlyCollection{CastleEscape.Game.World.GridPos})">
             <param name="claimedByOthers">Tiles other players stand on or are stepping into (D7).</param>
+        </member>
+        <member name="M:CastleEscape.Game.World.MovementRules.DecidePlayerMove(CastleEscape.Game.World.PlayerEntity,CastleEscape.Game.World.GridPos,CastleEscape.Game.World.LevelState,System.Collections.Generic.IReadOnlyCollection{CastleEscape.Game.World.GridPos})">
+            <summary>Same check, but says which handler of the chain refused.</summary>
         </member>
         <member name="M:CastleEscape.Game.World.MovementRules.IsWalkableWithoutPowers(CastleEscape.Game.World.Grid,CastleEscape.Game.World.GridPos,System.Boolean)">
             <summary>

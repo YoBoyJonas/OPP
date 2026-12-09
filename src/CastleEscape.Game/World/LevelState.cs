@@ -6,6 +6,7 @@ using CastleEscape.Game.Patterns;
 namespace CastleEscape.Game.World;
 
 [DesignPattern("Prototype", "ConcretePrototype")]
+[DesignPattern("Visitor", "ObjectStructure")]
 public class LevelState(LevelDefinition definition, int seed, Grid grid) : ILevelPrototype<LevelState>
 {
     private readonly List<ItemEntity> _items = [];
@@ -50,6 +51,14 @@ public class LevelState(LevelDefinition definition, int seed, Grid grid) : ILeve
 
     public void AddExitTile(GridPos pos) => _exitTiles.Add(pos);
     public bool IsExitTile(GridPos pos) => _exitTiles.Contains(pos);
+
+    /// <summary>Lets a visitor walk every item, lever and zombie, in that order.</summary>
+    public void Accept(IEntityVisitor visitor)
+    {
+        foreach (var item in _items) item.Accept(visitor);
+        foreach (var lever in _levers) lever.Accept(visitor);
+        foreach (var zombie in _zombies) zombie.Accept(visitor);
+    }
 
     public LevelState Clone(CloneMode mode) => mode == CloneMode.Deep ? DeepClone() : ShallowClone();
 

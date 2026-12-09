@@ -1,36 +1,23 @@
+using CastleEscape.Game.World.MovementChain;
+
 namespace CastleEscape.Game.World;
 
 /// <summary>
 /// Every "may this entity enter that tile?" check (COL-1, COL-4, MOV-1, MOV-2, D7) in one place.
-/// Seam for the P2 Chain of Responsibility.
+/// Player entry is a Chain of Responsibility (<see cref="MoveChain"/>).
 /// </summary>
 public static class MovementRules
 {
+    private static readonly MoveHandler PlayerChain = MoveChain.CreatePlayerChain();
+    
     /// <param name="claimedByOthers">Tiles other players stand on or are stepping into (D7).</param>
-    public static bool CanPlayerEnter(PlayerEntity player, GridPos target, LevelState level, IReadOnlyCollection<GridPos> claimedByOthers)
-    {
-        if (!level.Grid.InBounds(target))
-        {
-            return false;
-        }
+    public static bool CanPlayerEnter(PlayerEntity player, GridPos target, LevelState level, IReadOnlyCollection<GridPos> claimedByOthers) =>
+        DecidePlayerMove(player, target, level, claimedByOthers).Allowed;
 
-        var terrain = level.Grid.GetTerrain(target);
-        if (terrain == TerrainKind.Wall)
-        {
-            return false;
-        }
-        if (terrain == TerrainKind.Door && level.Door is not { IsOpen: true })
-        {
-            return false;
-        }
-        if (!player.Abilities.CanEnter(terrain))
-        {
-            return false;
-        }
+    /// <summary>Same check, but says which handler of the chain refused.</summary>
+    public static MoveDecision DecidePlayerMove(PlayerEntity player, GridPos target, LevelState level, IReadOnlyCollection<GridPos> claimedByOthers) =>
+        PlayerChain.Handle(new MoveRequest(player, target, level, claimedByOthers));
 
-        // D7: never share a tile, and never enter a tile another player is standing on or stepping into.
-        return !claimedByOthers.Contains(target);
-    }
 
     public static bool CanZombieEnter(GridPos target, LevelState level)
     {
