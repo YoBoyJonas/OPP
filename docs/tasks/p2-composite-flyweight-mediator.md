@@ -144,7 +144,7 @@ Then I1 and R1 run in the main checkout.
 
 ## Review
 
-- [ ] **R1** (default model) Fresh-eyes defence review of everything Rapolas's lanes added (`git diff main...HEAD`,
+- [x] **R1** (default model) Fresh-eyes defence review of everything Rapolas's lanes added (`git diff main...HEAD`,
   excluding the bin/obj removal). For each pattern: can a student explain every class in a minute? Remove redundant
   comments, needless indirection, dead code; check the shared style rules; check each course rule is visibly met and
   each doc matches the code. Fix what you find, keep tests green, then update `docs/STATE.md` (focus, next steps:
@@ -184,3 +184,7 @@ Then I1 and R1 run in the main checkout.
 - I1: `ApiDocumentation.cs` needs an entry per controller action, so the four new actions got one each (not in the
   reserved list, required by the OpenAPI tests). `docs/patterns/README.md` got a Rapolas (P2) row; the "all 12" demo
   count line there is left as is.
+- R1: fixes: `CompositeTests` to a block-scoped namespace; `CompositeDemo` reads the door from the level instead of a
+  hard-coded (11, 12); `ExitZone` sets its set in the constructor; `MediatorDemo.Map` private, `Key` braces;
+  Composite.md no longer claims `LevelPreviewer.ToDto` could drop its type check in the transparent variant
+  (`Children` is typed `IMapArea`). Docs otherwise match the code.

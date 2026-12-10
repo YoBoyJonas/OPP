@@ -7,12 +7,13 @@ namespace CastleEscape.Game.World
     public class ExitZone
     {
         private readonly IReadOnlyList<GridPos> _tiles;
-        private readonly HashSet<Guid> _playersOnExit = new HashSet<Guid>();
+        private readonly HashSet<Guid> _playersOnExit;
         private IExitMediator? _mediator;
 
         public ExitZone(IReadOnlyList<GridPos> tiles)
         {
             _tiles = tiles;
+            _playersOnExit = new HashSet<Guid>();
         }
 
         public void SetMediator(IExitMediator mediator)
@@ -30,7 +31,7 @@ namespace CastleEscape.Game.World
             foreach (var player in players)
             {
                 var onExit = !player.IsMoving && _tiles.Contains(player.Tile);
-                var changed = false;
+                bool changed;
                 if (onExit)
                 {
                     changed = _playersOnExit.Add(player.PlayerId);

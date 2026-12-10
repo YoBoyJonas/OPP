@@ -23,7 +23,8 @@ namespace CastleEscape.Game.PatternDemos
             var transparent = string.Equals(options.Get("mode", "Safe"), "Transparent", StringComparison.OrdinalIgnoreCase);
             var trace = new DemoTrace("Composite");
 
-            var root = LevelRegions.Build(DemoWorld.TutorialLevel());
+            var level = DemoWorld.TutorialLevel();
+            var root = LevelRegions.Build(level);
             trace.Line("Region tree of the tutorial level (root.TileCount() asks every child, which asks its children):");
             PrintTree(trace, root, "  ");
 
@@ -62,7 +63,7 @@ namespace CastleEscape.Game.PatternDemos
 
             trace.Evidence("mode", transparent ? "Transparent" : "Safe")
                 .Evidence("totalTiles", root.TileCount())
-                .Evidence("containsDoor", root.Contains(new GridPos(11, 12)))
+                .Evidence("containsDoor", root.Contains(level.Door!.Tile))
                 .Evidence("addToTile", outcome)
                 .Evidence("switch", "?mode=Safe | Transparent on this demo");
             return trace.Done("A tile and a region answer TileCount() and Contains() the same way, so the client treats "

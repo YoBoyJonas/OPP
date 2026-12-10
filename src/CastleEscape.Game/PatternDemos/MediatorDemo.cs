@@ -11,19 +11,22 @@ namespace CastleEscape.Game.PatternDemos
     public sealed class MediatorDemo : IPatternDemo
     {
         /// <summary>Two levers (L), the exit door (D) below them and two exit tiles (E) behind it.</summary>
-        public static readonly string[] Map =
-        [
+        private static readonly string[] Map =
+        {
             "#########",
             "#1L...L2#",
             "#.......#",
             "####D####",
             "###.EE.##",
             "#########",
-        ];
+        };
 
         public string Key
         {
-            get { return "mediator"; }
+            get
+            {
+                return "mediator";
+            }
         }
 
         public PatternDemoResponse Run(DemoOptions options)

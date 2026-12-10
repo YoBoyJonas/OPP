@@ -128,8 +128,9 @@ types, but `TransparentTileArea.Add` can only throw `InvalidOperationException` 
 
 **Switching the game itself, the exact change:** in `LevelRegions.cs` replace the two `new TileArea(pos)` calls (in
 `FillPatch` and `Exit`) with `new TransparentTileArea(pos)`. `MapRegion` already implements `ITransparentMapArea`, so
-nothing else changes. Clients that want transparent behaviour then hold `ITransparentMapArea` instead of `IMapArea`
-(`LevelPreviewer.ToDto` can drop its `is MapRegion` check and read `area.Children`).
+nothing else changes. Clients that want transparent behaviour then hold `ITransparentMapArea` instead of `IMapArea`.
+`Children` stays typed `IMapArea`, so a client that walks the whole tree (like `LevelPreviewer.ToDto`) still casts
+each child; to drop that cast too, `Children` would have to return `ITransparentMapArea`.
 
 ## Composite vs Decorator
 

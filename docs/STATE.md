@@ -10,13 +10,16 @@ P2 defence: week 16 (by 2026-12-22). Retake: 2026-12-22.
 
 ## Next steps
 
-- [ ] Run the task file (workflow `.claude/workflows/p2-composite-flyweight-mediator.js`).
-- [ ] Rapolas reviews the branch, then asks to merge into `main` and push.
+- [ ] Rapolas reviews the branch (all steps done, defence review R1 done, full suite green), then asks to merge
+  into `main` and push. Open questions are under "Waiting on the user".
 - [ ] Tell the team that Mediator was unassigned and is now done by Rapolas.
 
 ## Waiting on the user
 
 - Review of the finished branch before it goes to `main`.
+- Confirm the "(default, confirm in the morning)" notes in the task file, in particular: Mediator's `ExitZone` is
+  made per level in `GameWorld.Replace` (not stored in `LevelState`); `ExitDoor` is a passive colleague; Composite's
+  Exit region is read from the grid; `Tile` keeps a public constructor (the Flyweight demo's naive run needs it).
 
 ## Decisions
 
