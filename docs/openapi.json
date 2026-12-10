@@ -3191,7 +3191,8 @@
           "obstacles",
           "zombies",
           "valid",
-          "validationErrors"
+          "validationErrors",
+          "regions"
         ],
         "type": "object",
         "properties": {
@@ -3279,6 +3280,10 @@
               "type": "string"
             },
             "description": "Broken generation rules (GEN-1..3, LVL-3, D5); empty for a valid level."
+          },
+          "regions": {
+            "description": "The map as a Composite tree: Level, then Water and Pits (one sub-region per patch) and Exit.",
+            "$ref": "#/components/schemas/PreviewRegionDto"
           }
         },
         "description": "A level built without a session, for previewing (\u0060GET /api/levels/{index}/preview\u0060)."
@@ -4077,6 +4082,34 @@
           "FastSwim"
         ],
         "description": "Base powers (Jump, Sprint, Swim) come from items; super powers (JumpDash, FastSwim) appear\nwhile two different base powers are active. \u0060None\u0060 marks terrain no power can cross."
+      },
+      "PreviewRegionDto": {
+        "required": [
+          "name",
+          "tileCount",
+          "children"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "tileCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PreviewRegionDto"
+            }
+          }
+        },
+        "description": "A map region in a preview; a single tile has no children."
       },
       "PreviewZombieDto": {
         "required": [
