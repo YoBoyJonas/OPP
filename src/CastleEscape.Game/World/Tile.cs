@@ -1,29 +1,24 @@
 using CastleEscape.Game.Content;
+using CastleEscape.Game.Patterns;
 
-namespace CastleEscape.Game.World;
-
-/// <summary>What a grid tile is made of.</summary>
-public enum TerrainKind
+namespace CastleEscape.Game.World
 {
-    Floor,
-    Wall,
-    Water,
-    Pit,
+    /// <summary>
+    /// What a grid cell is made of. Holds only intrinsic state, so one immutable instance is shared by every cell
+    /// with the same terrain and obstacle; the position is extrinsic: it is the grid cell that points at the tile.
+    /// </summary>
+    [DesignPattern("Flyweight", "Flyweight")]
+    public class Tile
+    {
+        public Tile(TerrainKind terrain, Obstacle? obstacle = null)
+        {
+            Terrain = terrain;
+            Obstacle = obstacle;
+        }
 
-    /// <summary>The exit door; passable only while the level's <see cref="ExitDoor"/> is open.</summary>
-    Door,
+        public TerrainKind Terrain { get; }
 
-    /// <summary>Floor tile that counts as the exit (DOOR-2).</summary>
-    Exit,
-}
-
-/// <summary>
-/// One grid cell. P1 keeps a separate object per cell; P2's Flyweight will share these.
-/// </summary>
-public class Tile(TerrainKind terrain, Obstacle? obstacle = null)
-{
-    public TerrainKind Terrain { get; } = terrain;
-
-    /// <summary>The obstacle definition for Wall, Water and Pit tiles (traversal rules, speed).</summary>
-    public Obstacle? Obstacle { get; } = obstacle;
+        /// <summary>The obstacle definition for Wall, Water and Pit tiles (traversal rules, speed).</summary>
+        public Obstacle? Obstacle { get; }
+    }
 }

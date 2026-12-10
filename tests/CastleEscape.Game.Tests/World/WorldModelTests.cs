@@ -38,12 +38,11 @@ public class WorldModelTests
     }
 
     [Fact]
-    public void Grid_EachCellHasItsOwnTileObject()
+    public void Grid_CellsWithTheSameTerrain_ShareOneTileObject()
     {
-        // The P1 "before" for the P2 Flyweight: one object per cell.
         var grid = new Grid(20, 15);
 
-        Assert.NotSame(grid.GetTile(new GridPos(0, 0)), grid.GetTile(new GridPos(1, 0)));
+        Assert.Same(grid.GetTile(new GridPos(0, 0)), grid.GetTile(new GridPos(1, 0)));
     }
 
     [Fact]

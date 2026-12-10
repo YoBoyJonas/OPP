@@ -79,7 +79,7 @@ Then I1 and R1 run in the main checkout.
 
 ## Lane F: Flyweight (shared tiles)
 
-- [ ] **F1** (default model) Flyweight for grid tiles.
+- [x] **F1** (default model) Flyweight for grid tiles.
   - `Tile` (flyweight) keeps only intrinsic state: `Terrain` and `Obstacle`. Position is extrinsic: it is the grid
     cell, never stored in the tile. Rewrite `src/CastleEscape.Game/World/Tile.cs` in the global style.
   - `TileFactory` (flyweight factory, `src/CastleEscape.Game/World/TileFactory.cs`): `Tile Get(TerrainKind, Obstacle?)`
@@ -98,7 +98,7 @@ Then I1 and R1 run in the main checkout.
     returns a different one, `Copy()` shares instances, the demo's flyweight run allocates fewer bytes than the naive
     run. Existing generation, prototype and gameplay tests stay green.
 
-- [ ] **F2** (sonnet) `docs/patterns/Flyweight.md` (same shape as the other docs): intrinsic vs extrinsic state in this
+- [x] **F2** (sonnet) `docs/patterns/Flyweight.md` (same shape as the other docs): intrinsic vs extrinsic state in this
   game, the factory, why the cache lives per grid, and a measurement table filled from an actual demo run
   (`dotnet run --project src/CastleEscape.PatternDemos -- flyweight` will not list it until I1; call the demo from a
   test or a scratch console call, and state the machine and grid size).
@@ -158,3 +158,8 @@ Then I1 and R1 run in the main checkout.
   (default, confirm in the morning). I1: the controller action can take `string? mode`.
 - C1: the Exit region is read from the grid (Door + Exit terrain), not from `LevelState.Door`/`ExitTiles`; the preview
   tree goes down to single tiles (leaves have empty `Children`) (default, confirm in the morning).
+- F1: `TerrainKind` moved out of `Tile.cs` into its own `TerrainKind.cs` (one type per file); same namespace, no
+  caller changes. `Grid` marked `[DesignPattern("Flyweight", "Client")]`, `Tile` "Flyweight", `TileFactory`
+  "FlyweightFactory". `FlyweightDemo` fills two plain `Tile[,]` arrays (naive vs factory) over a fixed pattern (walls
+  round the edge, water/pit by `(7x + 3y) % 11`) with one Dungeon wall/water/pit obstacle; width/height clamped to
+  3..1000 (default, confirm in the morning). Evidence keys: `naive|flyweight` + `DistinctTiles|AllocatedBytes|ElapsedMs`.
