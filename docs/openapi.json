@@ -1691,6 +1691,132 @@
         }
       }
     },
+    "/api/patterns/chain-of-responsibility/demo": {
+      "post": {
+        "tags": [
+          "Patterns"
+        ],
+        "summary": "Chain of Responsibility: player movement",
+        "description": "Probes the real movement chain (bounds, wall, door, abilities, other players) and shows which handler refuses each step.",
+        "operationId": "DemoChainOfResponsibility",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatternDemoResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/patterns/composite/demo": {
+      "post": {
+        "tags": [
+          "Patterns"
+        ],
+        "summary": "Composite: map regions",
+        "description": "Builds the tutorial level\u0027s region tree with tile counts. \u0060mode\u0060 is Safe or Transparent and shows what happens when a client adds a child to a single tile.",
+        "operationId": "DemoComposite",
+        "parameters": [
+          {
+            "name": "mode",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "Safe"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatternDemoResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/patterns/flyweight/demo": {
+      "post": {
+        "tags": [
+          "Patterns"
+        ],
+        "summary": "Flyweight: shared tiles",
+        "description": "Fills a \u0060width\u0060 x \u0060height\u0060 grid with and without TileFactory and compares distinct tile objects, allocated bytes and time.",
+        "operationId": "DemoFlyweight",
+        "parameters": [
+          {
+            "name": "width",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32",
+              "default": 200
+            }
+          },
+          {
+            "name": "height",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32",
+              "default": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatternDemoResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/patterns/mediator/demo": {
+      "post": {
+        "tags": [
+          "Patterns"
+        ],
+        "summary": "Mediator: levers, door and exit",
+        "description": "Two players step on the levers and reach the exit; traces every message that goes through ExitMediator.",
+        "operationId": "DemoMediator",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatternDemoResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/realtime/protocol": {
       "get": {
         "tags": [

@@ -13,6 +13,7 @@ The "before" diagrams show the naive prototype at git tag `p1-prototype-before-p
 | Student A | [Abstract Factory](AbstractFactory.md), [Builder](Builder.md), [Prototype](Prototype.md) | World creation: themes, level construction, restart copies |
 | Student B | [Factory Method](FactoryMethod.md), [Strategy](Strategy.md), [Decorator](Decorator.md) | Gameplay rules: items, zombie AI, powers |
 | Student C | [Singleton](Singleton.md), [Adapter](Adapter.md), [Bridge](Bridge.md) | Infrastructure: content, serialization, delivery channels |
+| Rapolas (P2) | [Composite](Composite.md), [Flyweight](Flyweight.md), [Mediator](Mediator.md) | Map regions, shared tiles, levers/door/exit coordination |
 | Student D | [Observer](Observer.md), [Command](Command.md), [Facade](Facade.md) | Session orchestration: events, inputs and undo, the API surface |
 
 No pattern is used twice, as the course requires.

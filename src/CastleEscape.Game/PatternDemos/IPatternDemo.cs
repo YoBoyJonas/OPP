@@ -97,6 +97,9 @@ public static class PatternDemoCatalog
         new BridgeDemo(),
         new FacadeDemo(),
         new ChainOfResponsibilityDemo(),
+        new CompositeDemo(),
+        new FlyweightDemo(),
+        new MediatorDemo(),
     ];
 
     public static IPatternDemo? Find(string key) => All.FirstOrDefault(d => d.Key == key);

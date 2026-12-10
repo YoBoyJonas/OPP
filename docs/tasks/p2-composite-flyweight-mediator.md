@@ -132,7 +132,7 @@ Then I1 and R1 run in the main checkout.
 
 ## Integration (main checkout, after all lanes merged)
 
-- [ ] **I1** (sonnet) Register and wire the three patterns.
+- [x] **I1** (sonnet) Register and wire the three patterns.
   - `PatternCatalog.Infos`: entries for composite, flyweight, mediator (owner "P2 (Composite, Flyweight, Mediator)",
     problem, course rule, how met), in the style of the existing P2 entries.
   - `PatternDemoCatalog.All`: add the three demos.
@@ -181,3 +181,6 @@ Then I1 and R1 run in the main checkout.
 - M1: renamed `ExitMechanism` references in USE_CASE_MAPPING, CODE_WALKTHROUGH, Observer.md, Command.md. Left for I1:
   `docs/ARCHITECTURE.md` lines 30 and 108 still say `ExitMechanism` (reserved file). P2_ROADMAP/IMPLEMENTATION_PLAN
   are historical and left as is.
+- I1: `ApiDocumentation.cs` needs an entry per controller action, so the four new actions got one each (not in the
+  reserved list, required by the OpenAPI tests). `docs/patterns/README.md` got a Rapolas (P2) row; the "all 12" demo
+  count line there is left as is.

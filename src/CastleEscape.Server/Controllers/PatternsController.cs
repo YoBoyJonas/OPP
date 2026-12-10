@@ -101,6 +101,21 @@ public sealed class PatternsController : ControllerBase
     [HttpPost("memento/demo", Name = "DemoMemento")]
     public ActionResult<PatternDemoResponse> DemoMemento() => Ok(Run("memento"));
 
+    [HttpPost("chain-of-responsibility/demo", Name = "DemoChainOfResponsibility")]
+    public ActionResult<PatternDemoResponse> DemoChainOfResponsibility() => Ok(Run("chain-of-responsibility"));
+
+    [HttpPost("composite/demo", Name = "DemoComposite")]
+    public ActionResult<PatternDemoResponse> DemoComposite([FromQuery] string mode = "Safe") => Ok(Run("composite", ("mode", mode)));
+
+    [HttpPost("flyweight/demo", Name = "DemoFlyweight")]
+    public ActionResult<PatternDemoResponse> DemoFlyweight([FromQuery] int width = 200, [FromQuery] int height = 200)
+    {
+        return Ok(Run("flyweight", ("width", width), ("height", height)));
+    }
+
+    [HttpPost("mediator/demo", Name = "DemoMediator")]
+    public ActionResult<PatternDemoResponse> DemoMediator() => Ok(Run("mediator"));
+
     /// <summary>Runs a demo by key with the given options.</summary>
     private static PatternDemoResponse Run(string key, params (string Name, object? Value)[] options)
     {
