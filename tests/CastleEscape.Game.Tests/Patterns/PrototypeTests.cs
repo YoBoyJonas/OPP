@@ -52,11 +52,11 @@ public class PrototypeTests
         var clone = original.Clone(mode);
 
         clone.RemoveItem(clone.Items[0]);
-        clone.Levers[0].IsActive = true;
+        clone.Door!.Open();
         clone.Grid.SetTile(new GridPos(5, 5), TerrainKind.Wall);
 
         Assert.Equal(originalChanges, original.Items.Count == clone.Items.Count);
-        Assert.Equal(originalChanges, original.Levers[0].IsActive);
+        Assert.Equal(originalChanges, original.Door!.IsOpen);
         Assert.Equal(originalChanges, original.Grid.GetTerrain(new GridPos(5, 5)) == TerrainKind.Wall);
     }
 

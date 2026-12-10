@@ -327,14 +327,14 @@ public partial class GameSession
         MoveZombies(players, seconds);                                                    // 4. zombies
         InteractionResolver.CollectItems(level, players, _catalog.Data.Combos, _interaction, events); // 5. interactions
         InteractionResolver.ResolveZombieContacts(level, players, _interaction, events);
-        _world.Exit!.UpdateLevers(players, events);
+        _world.Exit!.UpdateLevers(players);
 
         if (players.FirstOrDefault(p => p.IsDead) is { } dead)                           // 6. defeat / door / exit
         {
             Emit(new GameLost(dead.PlayerId, $"{dead.Name} has no lives left. Game over."));
             SetPhase(SessionPhase.Defeat);
         }
-        else if (_world.Exit.Update(players, events))
+        else if (_world.Exit.UpdateExit(players))
         {
             Emit(new LevelCompleted(null, $"Level {level.Index} complete!", level.Index));
             _transitionLeft = _options.LevelTransitionSeconds;
