@@ -15,6 +15,7 @@ namespace CastleEscape.Contracts.Content;
 /// <param name="Zombies">Zombie class and chase strategy per zombie.</param>
 /// <param name="Valid">True when <paramref name="ValidationErrors"/> is empty.</param>
 /// <param name="ValidationErrors">Broken generation rules (GEN-1..3, LVL-3, D5); empty for a valid level.</param>
+/// <param name="Regions">The map as a Composite tree: Level, then Water and Pits (one sub-region per patch) and Exit.</param>
 public sealed record LevelPreviewResponse(
     int LevelIndex,
     LevelTheme Theme,
@@ -27,7 +28,11 @@ public sealed record LevelPreviewResponse(
     LevelObstacleDto[] Obstacles,
     PreviewZombieDto[] Zombies,
     bool Valid,
-    string[] ValidationErrors);
+    string[] ValidationErrors,
+    PreviewRegionDto Regions);
 
 /// <summary>A zombie in a preview.</summary>
 public sealed record PreviewZombieDto(string Id, string TypeId, string Variant, MovementStrategyKind Strategy, int X, int Y);
+
+/// <summary>A map region in a preview; a single tile has no children.</summary>
+public sealed record PreviewRegionDto(string Name, int TileCount, PreviewRegionDto[] Children);

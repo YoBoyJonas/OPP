@@ -4,6 +4,7 @@ using CastleEscape.Game.Configuration;
 using CastleEscape.Game.Content;
 using CastleEscape.Game.Sessions;
 using CastleEscape.Game.World;
+using CastleEscape.Game.World.Regions;
 
 namespace CastleEscape.Game.Generation;
 
@@ -49,7 +50,20 @@ public sealed class LevelPreviewer(ContentCatalog catalog, GameOptions game, Gen
         return new LevelPreviewResponse(index, level.Theme, builder, seed, level.Seed, level.Grid.Width, level.Grid.Height,
             layout.Rows, layout.Obstacles,
             level.Zombies.Select(z => new PreviewZombieDto(z.Id, z.Definition.Id, z.GetType().Name, z.Strategy.Kind, z.Tile.X, z.Tile.Y)).ToArray(),
-            errors.Count == 0, errors.ToArray());
+            errors.Count == 0, errors.ToArray(), ToDto(LevelRegions.Build(level)));
+    }
+
+    private static PreviewRegionDto ToDto(IMapArea area)
+    {
+        var children = new List<PreviewRegionDto>();
+        if (area is MapRegion region)
+        {
+            foreach (var child in region.Children)
+            {
+                children.Add(ToDto(child));
+            }
+        }
+        return new PreviewRegionDto(area.Name, area.TileCount(), children.ToArray());
     }
 
     public IReadOnlyList<string> Presets() => PresetMaps.Available();

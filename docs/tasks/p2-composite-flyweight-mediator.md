@@ -46,7 +46,7 @@ Then I1 and R1 run in the main checkout.
 
 ## Lane C: Composite (map regions)
 
-- [ ] **C1** (default model) Composite over the level map.
+- [x] **C1** (default model) Composite over the level map.
   - Component `IMapArea` (`Name`, `int TileCount()`, `bool Contains(GridPos)`), leaf `TileArea` (one tile),
     composite `MapRegion` (named, holds child `IMapArea`s, `Add`, `Remove`, `Children`). Put them in
     `src/CastleEscape.Game/World/Regions/`.
@@ -151,3 +151,10 @@ Then I1 and R1 run in the main checkout.
   Rapolas reviews and asks to merge) and report the open questions for Rapolas.
 
 ## Notes and defaults (workers append here)
+
+- C1: transparency kept as planned (`ITransparentMapArea` + `TransparentTileArea : TileArea`); `MapRegion` implements
+  the transparent interface, so no region logic is duplicated and the leaf only adds the throwing methods.
+- C1: `CompositeDemo` reads `mode` as a plain string (`Transparent`, anything else = `Safe`), no extra enum type
+  (default, confirm in the morning). I1: the controller action can take `string? mode`.
+- C1: the Exit region is read from the grid (Door + Exit terrain), not from `LevelState.Door`/`ExitTiles`; the preview
+  tree goes down to single tiles (leaves have empty `Children`) (default, confirm in the morning).
