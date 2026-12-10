@@ -1,14 +1,19 @@
 using CastleEscape.Game.Content;
+using CastleEscape.Game.Patterns;
 
 namespace CastleEscape.Game.World;
 
 /// <summary>
-/// The level's tiles. All tile access goes through these methods; the array never leaves this class
-/// (seam for P2 Flyweight and Iterator).
+/// The level's tiles. All tile access goes through these methods; the array never leaves this class.
+/// Each cell points at a shared <see cref="Tile"/> from the grid's <see cref="TileFactory"/>, so the cell is the
+/// tile's position (extrinsic state). The factory lives per grid, not in a static cache: every level makes new
+/// obstacle objects, so a global cache would keep growing for the server's lifetime.
 /// </summary>
+[DesignPattern("Flyweight", "Client")]
 public class Grid
 {
     private readonly Tile[,] _tiles;
+    private readonly TileFactory _tileFactory;
 
     public Grid(int width, int height)
     {
@@ -20,18 +25,21 @@ public class Grid
         Width = width;
         Height = height;
         _tiles = new Tile[width, height];
+        _tileFactory = new TileFactory();
+        var floor = _tileFactory.Get(TerrainKind.Floor, null);
         foreach (var pos in Positions())
         {
-            _tiles[pos.X, pos.Y] = new Tile(TerrainKind.Floor);
+            _tiles[pos.X, pos.Y] = floor;
         }
     }
 
-    /// <summary>A copy with its own tile array. Tiles are immutable, so both grids can share them.</summary>
+    /// <summary>A copy with its own tile array. Tiles are immutable, so both grids share them and the factory.</summary>
     private Grid(Grid source)
     {
         Width = source.Width;
         Height = source.Height;
         _tiles = (Tile[,])source._tiles.Clone();
+        _tileFactory = source._tileFactory;
     }
 
     public Grid Copy() => new(this);
@@ -52,7 +60,7 @@ public class Grid
         {
             throw new ArgumentOutOfRangeException(nameof(pos), $"{pos} is outside the {Width}x{Height} grid.");
         }
-        _tiles[pos.X, pos.Y] = new Tile(terrain, obstacle);
+        _tiles[pos.X, pos.Y] = _tileFactory.Get(terrain, obstacle);
     }
 
     /// <summary>Every position, row by row (y outer, x inner).</summary>

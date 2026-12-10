@@ -79,7 +79,7 @@ Then I1 and R1 run in the main checkout.
 
 ## Lane F: Flyweight (shared tiles)
 
-- [ ] **F1** (default model) Flyweight for grid tiles.
+- [x] **F1** (default model) Flyweight for grid tiles.
   - `Tile` (flyweight) keeps only intrinsic state: `Terrain` and `Obstacle`. Position is extrinsic: it is the grid
     cell, never stored in the tile. Rewrite `src/CastleEscape.Game/World/Tile.cs` in the global style.
   - `TileFactory` (flyweight factory, `src/CastleEscape.Game/World/TileFactory.cs`): `Tile Get(TerrainKind, Obstacle?)`
@@ -151,3 +151,9 @@ Then I1 and R1 run in the main checkout.
   Rapolas reviews and asks to merge) and report the open questions for Rapolas.
 
 ## Notes and defaults (workers append here)
+
+- F1: `TerrainKind` moved out of `Tile.cs` into its own `TerrainKind.cs` (one type per file); same namespace, no
+  caller changes. `Grid` marked `[DesignPattern("Flyweight", "Client")]`, `Tile` "Flyweight", `TileFactory`
+  "FlyweightFactory". `FlyweightDemo` fills two plain `Tile[,]` arrays (naive vs factory) over a fixed pattern (walls
+  round the edge, water/pit by `(7x + 3y) % 11`) with one Dungeon wall/water/pit obstacle; width/height clamped to
+  3..1000 (default, confirm in the morning). Evidence keys: `naive|flyweight` + `DistinctTiles|AllocatedBytes|ElapsedMs`.
