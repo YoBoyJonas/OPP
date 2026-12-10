@@ -106,8 +106,7 @@ pits by `(7x + 3y) % 11`, floor elsewhere): naive (`new Tile` per cell into a `T
 Warm-up first; allocated bytes are `GC.GetAllocatedBytesForCurrentThread` (allocations, not retained RAM).
 
 Run on an Intel Core i7 class laptop (Family 6 Model 186, about 2.4 GHz, 20 logical cores), Windows 11, .NET 10,
-Release build, called from a scratch console that runs `FlyweightDemo.Run` directly (the demo is not registered in
-the demo catalog until the integration step). Time is the median of 3 runs.
+Release build, called from a scratch console that runs `FlyweightDemo.Run` directly. Time is the median of 3 runs.
 
 | Grid | Variant | Distinct tile objects | Allocated bytes | Time (ms) |
 |---|---|---|---|---|
@@ -136,6 +135,9 @@ Reading it honestly:
 - `Tile`'s constructor is `internal`: code outside the game assembly (server, other projects) can only get tiles
   through `TileFactory`. Inside the assembly only the factory and the demo's naive run call it.
 - Performance and memory are measured with numbers above and by the demo.
+- In the real game every level uses exactly one tile per terrain kind: the level builders create one wall, one water
+  and one pit obstacle per level, so every cell of a kind gets the same factory key (test
+  `GeneratedLevels_ShareOneTilePerTerrainKind`, all 10 levels × 10 seeds).
 
 ## Likely change requests at the defence
 

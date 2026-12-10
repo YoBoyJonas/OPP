@@ -18,6 +18,8 @@ public sealed class ProceduralLevelBuilder : ILevelBuilder
     private readonly Grid _grid;
     private readonly LevelState _level;
     private readonly Wall _wall;
+    private readonly Water _water;
+    private readonly Pit _pit;
     private readonly HashSet<GridPos> _reserved = [];
     private readonly HashSet<GridPos> _occupied = [];
 
@@ -37,7 +39,10 @@ public sealed class ProceduralLevelBuilder : ILevelBuilder
         _rng = new Random(seed);
         _grid = new Grid(definition.RoomSize?.Width ?? game.GridWidth, definition.RoomSize?.Height ?? game.GridHeight);
         _level = new LevelState(definition, seed, _grid);
+        // One obstacle object per kind and level, so the grid's TileFactory shares one tile per kind (Flyweight).
         _wall = theme.CreateWall();
+        _water = theme.CreateWater();
+        _pit = theme.CreatePit();
     }
 
     private int Width => _grid.Width;
@@ -160,11 +165,11 @@ public sealed class ProceduralLevelBuilder : ILevelBuilder
             switch (kind)
             {
                 case ObstacleKind.Water:
-                    obstacle = _theme.CreateWater();
+                    obstacle = _water;
                     terrain = TerrainKind.Water;
                     break;
                 case ObstacleKind.Pit:
-                    obstacle = _theme.CreatePit();
+                    obstacle = _pit;
                     terrain = TerrainKind.Pit;
                     break;
                 default:

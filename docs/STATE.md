@@ -9,8 +9,6 @@ P2 defence: week 16 (by 2026-12-22). Retake: 2026-12-22.
 
 ## Next steps
 
-- [ ] Optional: `ProceduralLevelBuilder.PlacePowerObstacles` makes a new water/pit obstacle per patch, so random
-  levels get one shared tile per patch, not per kind; create them once per level as `PresetLevelBuilder` does.
 - [ ] Optional: a playground panel that shows the map's Composite regions and the Flyweight tile count during play.
 - [ ] Tell the team that Mediator was unassigned and is now done by Rapolas.
 

@@ -1,7 +1,10 @@
 using CastleEscape.Contracts;
+using CastleEscape.Game.Configuration;
 using CastleEscape.Game.Content;
+using CastleEscape.Game.Generation;
 using CastleEscape.Game.Generation.Themes;
 using CastleEscape.Game.PatternDemos;
+using CastleEscape.Game.Tests.Sessions;
 using CastleEscape.Game.World;
 
 namespace CastleEscape.Game.Tests.Patterns
@@ -106,6 +109,27 @@ namespace CastleEscape.Game.Tests.Patterns
             var level = DemoWorld.TutorialLevel();
 
             Assert.InRange(DistinctTiles(level.Grid), 2, 10);
+        }
+
+        [Fact]
+        public void GeneratedLevels_ShareOneTilePerTerrainKind()
+        {
+            var levels = new LevelProvider(TestGame.Catalog, new GameOptions(), new GenerationOptions());
+
+            for (var index = 1; index <= 10; index++)
+            {
+                for (var seed = 0; seed < 10; seed++)
+                {
+                    var level = levels.Generate(TestGame.Catalog.GetLevel(index), seed * 101);
+
+                    var terrains = new HashSet<TerrainKind>();
+                    foreach (var pos in level.Grid.Positions())
+                    {
+                        terrains.Add(level.Grid.GetTerrain(pos));
+                    }
+                    Assert.Equal(terrains.Count, DistinctTiles(level.Grid));
+                }
+            }
         }
 
         [Fact]
