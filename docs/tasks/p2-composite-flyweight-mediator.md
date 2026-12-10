@@ -71,7 +71,7 @@ Then I1 and R1 run in the main checkout.
   - Tests: tile counts sum correctly through nested regions, `Contains` works through the tree, preset level gives
     the expected water/pit patches, transparent leaf throws on `Add`, preview response contains regions.
 
-- [ ] **C2** (sonnet) `docs/patterns/Composite.md`, same shape as the other docs in `docs/patterns/` (problem, why
+- [x] **C2** (sonnet) `docs/patterns/Composite.md`, same shape as the other docs in `docs/patterns/` (problem, why
   the pattern fits, Mermaid class diagram, key code, how the course rule is met, likely defence change requests).
   Include: the safety vs transparency trade-off with the exact code change to switch, and **Composite vs
   Decorator** (both wrap a common interface; Composite fans out to many children to treat a whole like a part,
