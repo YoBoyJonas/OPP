@@ -38,7 +38,31 @@ Level
   Exit       the door tile and the exit tiles
 ```
 
-## Class diagram
+## Before and after
+
+Before: no structure over the map. Every client walks the grid itself and handles a single tile and a group of
+tiles with different code.
+
+```mermaid
+classDiagram
+    class Grid {
+        +Width int
+        +Height int
+        +GetTile(pos) Tile
+    }
+    class Tile {
+        +Terrain TerrainKind
+        +Obstacle Obstacle
+    }
+    class LevelPreviewer {
+        <<Client>>
+        +Preview(index, seed, preset) LevelPreviewResponse
+    }
+    Grid "1" --> "w x h" Tile
+    LevelPreviewer ..> Grid : loops over every cell, counts and groups by hand
+```
+
+After: a tile and a region answer the same `IMapArea` interface.
 
 ```mermaid
 classDiagram

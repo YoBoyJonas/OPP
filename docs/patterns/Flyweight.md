@@ -133,6 +133,8 @@ Reading it honestly:
 - Intrinsic and extrinsic state are separated and named in code (`Tile` comment, this doc).
 - A flyweight factory returns the shared instance (tests: same terrain and obstacle gives the same instance, another
   obstacle gives another).
+- `Tile`'s constructor is `internal`: code outside the game assembly (server, other projects) can only get tiles
+  through `TileFactory`. Inside the assembly only the factory and the demo's naive run call it.
 - Performance and memory are measured with numbers above and by the demo.
 
 ## Likely change requests at the defence
