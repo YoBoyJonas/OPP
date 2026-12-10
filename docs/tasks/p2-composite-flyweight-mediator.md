@@ -125,7 +125,7 @@ Then I1 and R1 run in the main checkout.
     a restarted level (prototype clone) still works, colleagues hold no reference to each other. Existing
     `GameRulesTests` and gameplay integration tests stay green.
 
-- [ ] **M2** (sonnet) `docs/patterns/Mediator.md` (same shape as the other docs): before (levers/door/exit logic
+- [x] **M2** (sonnet) `docs/patterns/Mediator.md` (same shape as the other docs): before (levers/door/exit logic
   scattered, or colleagues talking directly) and after diagrams, a sequence diagram of one tick, and **Mediator vs
   Observer** (Observer broadcasts to subscribers who don't know each other, one-way, see `Events/`; Mediator
   coordinates two-way between known colleagues and holds the rule that ties them together).
