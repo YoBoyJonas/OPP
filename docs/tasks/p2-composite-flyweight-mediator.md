@@ -105,7 +105,7 @@ Then I1 and R1 run in the main checkout.
 
 ## Lane M: Mediator (levers, door, exit)
 
-- [ ] **M1** (default model) Turn `ExitMechanism` into a Mediator.
+- [x] **M1** (default model) Turn `ExitMechanism` into a Mediator.
   - Interface `IExitMediator` with one method per thing a colleague can report, e.g. `LeverChanged(Lever)` and
     `ExitOccupancyChanged(ExitZone)`. Concrete `ExitMediator` (replaces `ExitMechanism`; keep the public behaviour:
     DOOR-1, DOOR-2, D1 latch/hold, D2, all events, both `DoorMode`s).
@@ -151,3 +151,22 @@ Then I1 and R1 run in the main checkout.
   Rapolas reviews and asks to merge) and report the open questions for Rapolas.
 
 ## Notes and defaults (workers append here)
+
+- M1: the mediator is created in `GameWorld.Replace` (called by BeginLevel, restart, Resume and memento Restore), not
+  only in `BeginLevel`, so every level object the world switches to gets its own mediator. Cloned levers copy the old
+  mediator reference (`MemberwiseClone`); the new mediator's constructor re-registers itself, so it is overwritten.
+- M1: `ExitZone` is runtime state made per level from `level.ExitTiles` in `GameWorld.Replace`, not stored in
+  `LevelState`, so the Prototype clone stays unchanged and the Memento keeps using `Capture/RestorePlayersOnExit`
+  (now on `ExitMediator`, delegating to the zone). (default, confirm in the morning)
+- M1: `ExitDoor` is a passive colleague: the mediator calls `Open()`/`Close()`; the door reports nothing, so it holds
+  no mediator field. Levers and the exit zone hold only `IExitMediator`. (default, confirm in the morning)
+- M1: interface is `LeverChanged(Lever, PlayerEntity?)` and `ExitOccupancyChanged(ExitZone, PlayerEntity)` (the player
+  is needed for the event text). The door reacts inside `LeverChanged`, so on a tick where a player also dies the
+  `DoorOpened` event can now come before `GameLost`; no test depends on that order.
+- M1: `GameSession.TickPlaying` calls `Exit.UpdateLevers(players)` and `Exit.UpdateExit(players)`; events go to
+  `GameWorld.Events`, passed to the mediator's constructor.
+- M1: `Lever.IsActive` and `ExitDoor.IsOpen` setters are now private, so the Prototype demo/test mark the played clone
+  with `clone.Door!.Open()` instead of `Levers[0].IsActive = true` (Prototype.md sample output updated).
+- M1: renamed `ExitMechanism` references in USE_CASE_MAPPING, CODE_WALKTHROUGH, Observer.md, Command.md. Left for I1:
+  `docs/ARCHITECTURE.md` lines 30 and 108 still say `ExitMechanism` (reserved file). P2_ROADMAP/IMPLEMENTATION_PLAN
+  are historical and left as is.

@@ -35,7 +35,7 @@ No framework is used (no `IObservable<T>`, C# `event`s or libraries): the subjec
 | Observer | `IGameEventObserver` (`OnEvent(GameEvent)`) |
 | ConcreteObserver | `ClientNotificationObserver` (outbox → SignalR), `SessionStatisticsObserver` (HUD stats) |
 | Event (the notification) | `GameEvent` and 18 records: `ItemCollected`, `LifeLost`, `DoorOpened`, … |
-| Event sources | `InteractionResolver`, `ExitMechanism`, `PowerRules`, `PowerItem`, commands, `GameSession` (they add to `GameWorld.Events`) |
+| Event sources | `InteractionResolver`, `ExitMediator`, `PowerRules`, `PowerItem`, commands, `GameSession` (they add to `GameWorld.Events`) |
 
 Events are collected during the tick and published at its end, so observers always see a
 consistent world (the tick has finished changing it).
@@ -180,4 +180,4 @@ SessionStatistics: Ana ItemCollected 1; Ben LifeLost 3.
 | "Add achievements (e.g. 10 coins)" | A new `AchievementObserver` counting `ItemCollected`, publishing an `AchievementUnlocked` event; attach it in `GameSession`. No rule changes. |
 | "Log events to the console/file" | Another observer, or attach one at runtime with `session.Attach(...)`. |
 | "A new event type" | A `GameEvent` record, a `GameEventTypes` constant, and the rule that adds it to `world.Events`. |
-| "Observer vs Mediator?" | Here the publisher only broadcasts: observers don't talk to each other and the subject has no logic. A Mediator (P2 seam: `ExitMechanism` for levers and door) holds the coordination logic between colleagues that would otherwise reference each other. |
+| "Observer vs Mediator?" | Here the publisher only broadcasts: observers don't talk to each other and the subject has no logic. A Mediator (`ExitMediator` for levers, door and exit zone) holds the coordination logic between colleagues that would otherwise reference each other. |

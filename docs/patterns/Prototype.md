@@ -150,11 +150,11 @@ Deep clone of the tutorial level:
   items list  original 0x1318219AB38 (hash  31775691)  clone 0x13182225E60 (hash  10430802)  different object
   tile (1,1)  original 0x13182197DC8 (hash  46629368)  clone 0x13182197DC8 (hash  46629368)  SAME object
   ...
-  Restart = pristine.Clone(Deep): 5/5 items, lever-1 off -> restored correctly.
+  Restart = pristine.Clone(Deep): 5/5 items, door closed -> restored correctly.
 Shallow clone of the tutorial level:
   items list  original 0x1318223B4F0 (hash  10586013)  clone 0x1318223B4F0 (hash  10586013)  SAME object
   ...
-  Restart = pristine.Clone(Shallow): 4/5 items, lever-1 ON -> NOT restored
+  Restart = pristine.Clone(Shallow): 4/5 items, door OPEN -> NOT restored
 ```
 
 Addresses are read with `Unsafe.As<object, nint>` (the reference itself, as a number) inside a

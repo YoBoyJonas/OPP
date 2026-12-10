@@ -1,8 +1,52 @@
-namespace CastleEscape.Game.World;
+using CastleEscape.Game.Patterns;
 
-/// <summary>A lever; active while a player stands on it (DOOR-1, D2).</summary>
-public class Lever(string id, GridPos tile) : Entity(id, tile), IVisitableEntity
+namespace CastleEscape.Game.World
 {
-    public bool IsActive { get; set; }
-    public void Accept(IEntityVisitor visitor) => visitor.Visit(this);
+    /// <summary>A lever; active while a player stands on it (DOOR-1, D2). Reports every change to the mediator.</summary>
+    [DesignPattern("Mediator", "ConcreteColleague")]
+    public class Lever : Entity, IVisitableEntity
+    {
+        private IExitMediator? _mediator;
+
+        public Lever(string id, GridPos tile) : base(id, tile)
+        {
+        }
+
+        public bool IsActive { get; private set; }
+
+        public void SetMediator(IExitMediator mediator)
+        {
+            _mediator = mediator;
+        }
+
+        public void CheckPlayers(IReadOnlyList<PlayerEntity> players)
+        {
+            PlayerEntity? standing = null;
+            foreach (var player in players)
+            {
+                if (player.Tile == Tile)
+                {
+                    standing = player;
+                    break;
+                }
+            }
+
+            var active = standing != null;
+            if (active == IsActive)
+            {
+                return;
+            }
+
+            IsActive = active;
+            if (_mediator != null)
+            {
+                _mediator.LeverChanged(this, standing);
+            }
+        }
+
+        public void Accept(IEntityVisitor visitor)
+        {
+            visitor.Visit(this);
+        }
+    }
 }

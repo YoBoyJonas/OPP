@@ -18,7 +18,7 @@ public sealed class GameWorld(IReadOnlyList<PlayerSlot> slots, GameOptions optio
     /// <summary>The level as it was built (the prototype); never played on.</summary>
     public LevelState? Pristine { get; private set; }
 
-    public ExitMechanism? Exit { get; private set; }
+    public ExitMediator? Exit { get; private set; }
     public LevelCheckpoint? Checkpoint { get; private set; }
     public double LevelElapsed { get; set; }
     public int LevelVersion { get; private set; }
@@ -114,7 +114,7 @@ public sealed class GameWorld(IReadOnlyList<PlayerSlot> slots, GameOptions optio
     private void Replace(LevelState level, double elapsed)
     {
         Level = level;
-        Exit = new ExitMechanism(level, options.DoorMode);
+        Exit = new ExitMediator(level.Levers, level.Door, new ExitZone(level.ExitTiles), options.DoorMode, Events);
         LevelElapsed = elapsed;
         LevelVersion++;
     }

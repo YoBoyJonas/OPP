@@ -107,7 +107,7 @@ classDiagram
         <<Receiver>>
         +Level LevelState
         +Pristine LevelState
-        +Exit ExitMechanism
+        +Exit ExitMediator
         +Players
         +StartOn(level)
         +Resume(level, elapsed)

@@ -34,12 +34,12 @@ public sealed class PrototypeDemo : IPatternDemo
             var itemsBefore = pristine.Items.Count;
             var item = clone.Items[0];
             clone.RemoveItem(item);
-            clone.Levers[0].IsActive = true;
+            clone.Door!.Open();
             clone.Zombies.FirstOrDefault()?.TeleportTo(new GridPos(2, 2));
             var restarted = pristine.Clone(mode);
-            var restoredOk = restarted.Items.Count == itemsBefore && !restarted.Levers[0].IsActive;
-            trace.Line($"  Played on the clone (took {item.Id}, lever-1 on). Restart = pristine.Clone({mode}): "
-                       + $"{restarted.Items.Count}/{itemsBefore} items, lever-1 {(restarted.Levers[0].IsActive ? "ON" : "off")} -> "
+            var restoredOk = restarted.Items.Count == itemsBefore && !restarted.Door!.IsOpen;
+            trace.Line($"  Played on the clone (took {item.Id}, opened the door). Restart = pristine.Clone({mode}): "
+                       + $"{restarted.Items.Count}/{itemsBefore} items, door {(restarted.Door!.IsOpen ? "OPEN" : "closed")} -> "
                        + (restoredOk ? "restored correctly." : "NOT restored: the shallow copy shared the lists and entities with the played level."));
 
             results[mode.ToString()] = new Dictionary<string, object?>
