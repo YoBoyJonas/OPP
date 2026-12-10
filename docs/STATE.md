@@ -2,21 +2,20 @@
 
 ## Current focus
 
-Rapolas's P2 patterns: Composite, Flyweight, Mediator. Plan and run instructions:
-[tasks/p2-composite-flyweight-mediator.md](tasks/p2-composite-flyweight-mediator.md). Work happens on branch
-`task/p2-composite-flyweight-mediator`; it is merged into `main` only when Rapolas says so.
+Rapolas's P2 patterns (Composite, Flyweight, Mediator) are on `main`: code, demos, endpoints, tests and
+`docs/patterns/{Composite,Flyweight,Mediator}.md`. What is left is defence preparation.
 
 P2 defence: week 16 (by 2026-12-22). Retake: 2026-12-22.
 
 ## Next steps
 
-- [ ] Rapolas reviews the branch (all steps done, defence review R1 done, full suite green), then asks to merge
-  into `main` and push. Open questions are under "Waiting on the user".
+- [ ] Optional: `ProceduralLevelBuilder.PlacePowerObstacles` makes a new water/pit obstacle per patch, so random
+  levels get one shared tile per patch, not per kind; create them once per level as `PresetLevelBuilder` does.
+- [ ] Optional: a playground panel that shows the map's Composite regions and the Flyweight tile count during play.
 - [ ] Tell the team that Mediator was unassigned and is now done by Rapolas.
 
 ## Waiting on the user
 
-- Review of the finished branch before it goes to `main`.
 - MagicDraw class diagrams (before and after) for Composite, Flyweight and Mediator; the Mermaid diagrams in
   `docs/patterns/` are the source to copy from.
 
@@ -30,4 +29,8 @@ P2 defence: week 16 (by 2026-12-22). Retake: 2026-12-22.
   `GameWorld.Replace`, like the mediator); `ExitDoor` stays a receive-only colleague (it never needs to tell anyone
   anything; levers reach it only through the mediator); Composite's Exit region is read from the grid;
   `Tile`'s constructor is `internal` so other assemblies must use `TileFactory`.
+- 2026-12-10: `ExitMediator` is made in `GameWorld.Replace` (begin, restart, Resume, memento Restore), so every level
+  object gets its own mediator; its constructor re-registers cloned levers. Side effect: on a tick where a player also
+  dies, `DoorOpened` can come before `GameLost` (no test or client depends on the order).
+- 2026-12-10: Composite: the game uses the safe variant; `CompositeDemo` switches with `mode=Safe|Transparent`.
 - 2026-12-10: `bin/`/`obj/` untracked (Lukas's upload had committed them; every build dirtied 91 files).
