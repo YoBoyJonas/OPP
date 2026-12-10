@@ -27,7 +27,7 @@ flowchart LR
 | Folder | Contents | Patterns |
 |---|---|---|
 | `Content/` | JSON content model and `ContentCatalog` (load + validate) | Singleton |
-| `World/` | `Grid`, `Tile`, entities, `LevelState`, `PathFinder`, movement and interaction rules, `ExitMechanism` | Prototype (`LevelState`), Factory Method products (`ItemEntity`) |
+| `World/` | `Grid`, `Tile`, entities, `LevelState`, `PathFinder`, movement and interaction rules, `ExitMediator`, `ExitZone`, `Regions/` | Prototype (`LevelState`), Factory Method products (`ItemEntity`), Flyweight (`Tile`, `TileFactory`), Mediator, Composite (`MapRegion`) |
 | `Items/` | item products and `ItemSpawner`s | Factory Method |
 | `Generation/` | `LevelDirector`, procedural and preset builders, validator, provider, previewer | Builder |
 | `Generation/Themes/` | Dungeon and Crypt factories and their products | Abstract Factory |
@@ -105,5 +105,5 @@ clone (Prototype).
 
 The P1 code leaves single places where each P2 pattern can go in without rewrites. See
 [P2_ROADMAP.md](P2_ROADMAP.md): for example, the phase `switch` in `GameSession.Tick` (State),
-`MovementRules` and `InteractionResolver` (Chain of Responsibility), `ExitMechanism` (Mediator),
+`MovementRules` and `InteractionResolver` (Chain of Responsibility), `ExitMediator` (Mediator),
 `ILevelProvider` (Proxy), `SnapshotMapper` (Visitor), `Grid`/`Tile` (Flyweight, Iterator).

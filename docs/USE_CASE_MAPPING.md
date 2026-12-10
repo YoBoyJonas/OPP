@@ -15,13 +15,13 @@ disagree, [DECISIONS.md](DECISIONS.md) says what the server does (Dn).
 | Cross obstacle (`cross_obstacle.png`) | move into water/pit while the power is active | `IAbilities.CanEnter` (Jump/Swim decorators), themed obstacle speed | `Movement_SwimCrossesWater_Mov2`, `Movement_JumpCrossesPit_Mov2`, `…BlocksWithout…`, `DecoratorTests` |
 | Collect item (`collect_item.png`), Collect health item (`collect_health_item.png`) | walk onto the item | `InteractionResolver.CollectItems` → `item.Apply` (`HealthItem`, `RewardItem`, `PowerItem`); `ItemCollected` event | `Items_HealthIsCappedAndRewardScores_Itm2`, `FactoryMethodTests` |
 | Use active power (`use_active_power.png`) | nothing extra: active from pickup until it expires (D3) | `PowerManager` (timers, stacking, combos) rebuilding the decorator chain | `Powers_*` tests, `DecoratorTests` |
-| Pull lever (`pull_lever.png`) | stand on the lever (D2) | `ExitMechanism.UpdateLevers`; `LeverChanged` event | `Door_OpensWhenBothLeversActive_AndLatches_D1` |
-| Open exit door (`open_exit_door.png`) | both players on levers in the same tick | `ExitMechanism.Update` (Latch or HoldWhileActive, D1); `DoorOpened` | `Door_OpensWhenBothLeversActive_AndLatches_D1`, `Door_HoldWhileActive_ClosesWhenALeverIsReleased` |
+| Pull lever (`pull_lever.png`) | stand on the lever (D2) | `ExitMediator.UpdateLevers`; `LeverChanged` event | `Door_OpensWhenBothLeversActive_AndLatches_D1` |
+| Open exit door (`open_exit_door.png`) | both players on levers in the same tick | `ExitMediator.LeverChanged` (Latch or HoldWhileActive, D1); `DoorOpened` | `Door_OpensWhenBothLeversActive_AndLatches_D1`, `Door_HoldWhileActive_ClosesWhenALeverIsReleased` |
 | Lose life (`lose_life.png`) | — (a zombie touches the player) | `InteractionResolver.ResolveZombieContacts`: −1 life, zombie back to spawn (D6); `LifeLost` | `Zombie_ContactCostsALifeAndResetsZombie_Zmb2_Zmb3` |
 | Lose game (`lose_game.png`) | — | `GameSession.TickPlaying`: any player at 0 lives → `GameLost`, phase `Defeat` (D10) | `Defeat_WhenAnyPlayerHasNoLives_Plr3` |
 | Restart level (`restart_level.png`) | hub `RequestRestart` (confirm in the client) | `RestartLevelCommand`: fresh prototype clone, checkpoint stats (D8); undoable | `Restart_RestoresItemsAndScore_D8`, `PrototypeTests`, `CommandTests` |
 | View game state (`view_game_state.png`) | `GET /api/sessions/{id}/hud`, or draw from `StateUpdated` | `SnapshotMapper.ToHud`, statistics from `SessionStatisticsObserver` | `GameRulesTests` (HUD stats), `ObserverTests` |
-| Complete level / win (requirements) | both players stand on exit tiles | `ExitMechanism.UpdateExit` → `LevelComplete` → next level, or `Victory` after 10 | `Exit_NeedsBothPlayers_Door2`, `Victory_AfterTheLastLevel_Win1`, `TwoSignalRClients_PullLevers_ReachExit_NextLevelStarts` |
+| Complete level / win (requirements) | both players stand on exit tiles | `ExitMediator.UpdateExit` → `LevelComplete` → next level, or `Victory` after 10 | `Exit_NeedsBothPlayers_Door2`, `Victory_AfterTheLastLevel_Win1`, `TwoSignalRClients_PullLevers_ReachExit_NextLevelStarts` |
 
 ## Requirements
 
@@ -32,8 +32,8 @@ IDs are the ones used in code comments and test names.
 | LVL-1 | Fixed sequence of 10 levels; next loads automatically; victory after the 10th | `content/levels.json`, `GameSession.AdvanceLevel` | `Victory_AfterTheLastLevel_Win1` |
 | LVL-2 | 2D top-down grid ≥ 20×15 | `Game:GridWidth/Height` (24×16), `ContentCatalog.Validate` | `Validate_RoomSmallerThan20x15_ReportsLvl2`, `EveryLevel_ManySeeds…` |
 | LVL-3 | Two distinct, unblocked start tiles | `ProceduralLevelBuilder.PlaceStartTiles`, `LevelState.AddStartTile`, `LevelValidator` | `LevelState_StartTilesMustBeDistinct_Lvl3`, validator |
-| DOOR-1 | Door opens when both levers are active (D1: latches) | `ExitMechanism` | `Door_*` tests |
-| DOOR-2 | Level completes only with both players on exit tiles | `ExitMechanism.UpdateExit` | `Exit_NeedsBothPlayers_Door2` |
+| DOOR-1 | Door opens when both levers are active (D1: latches) | `ExitMediator` | `Door_*` tests |
+| DOOR-2 | Level completes only with both players on exit tiles | `ExitMediator.UpdateExit` | `Exit_NeedsBothPlayers_Door2` |
 | WIN-1 | Victory after level 10 | `GameSession.AdvanceLevel` | `Victory_AfterTheLastLevel_Win1` |
 | PLR-1 | ≥3 characters differing in lives, speed and jump | `content/characters.json` (C6) | `Characters_DifferInLivesSpeedAndJump_Plr1`, `Validate_FewerThanThreeCharacters_ReportsPlr1` |
 | PLR-2 | Lives counter, −1 on zombie contact, shown in the HUD | `PlayerEntity.LoseLives`, HUD | `Zombie_ContactCostsALife…` |
@@ -56,7 +56,7 @@ IDs are the ones used in code comments and test names.
 | COL-1 | Moves into impassable tiles are rejected | `MovementRules.CanPlayerEnter` | `Movement_WallBlocks_Col1` |
 | COL-2 | Stepping onto an item applies it and removes it | `InteractionResolver.CollectItems` | `Items_…` |
 | COL-3 | Player–zombie contact: ZMB-2 + ZMB-3 | `InteractionResolver` | `Zombie_…` |
-| COL-4 | Lever active while stood on; open door is passable | `ExitMechanism`, `MovementRules` | `Door_…` |
+| COL-4 | Lever active while stood on; open door is passable | `ExitMediator`, `MovementRules` | `Door_…` |
 | NET-1 | Server simulates; clients only send input | `GameSession` tick, hub accepts only input | `TwoSignalRClients_…` |
 | NET-2 | Both clients show the same state; JSON/XML | one state per tick to the session group; XML via the Adapter | `State_AsXml_ViaQueryAndAcceptHeader`, `AdapterTests` |
 | NET-3 | Two players join one session; it starts with two | `SessionRegistry`, `GameSession.AddPlayer` | `Join_ThirdPlayer_Is409`, `CreateJoinSelect_StartsLevelOne` |

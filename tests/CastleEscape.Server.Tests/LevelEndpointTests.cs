@@ -41,6 +41,8 @@ public class LevelEndpointTests(WebApplicationFactory<Program> factory) : IClass
         Assert.Equal("PresetLevelBuilder", level!.Builder);
         Assert.True(level.Valid);
         Assert.Equal(24, level.Width);
+        Assert.Equal("Level", level.Regions.Name);
+        Assert.Equal(3, level.Regions.Children.Length);
     }
 
     [Theory]

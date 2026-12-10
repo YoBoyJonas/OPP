@@ -1,7 +1,25 @@
-namespace CastleEscape.Game.World;
+using CastleEscape.Game.Patterns;
 
-/// <summary>The exit door tile. Closed at level start.</summary>
-public class ExitDoor(string id, GridPos tile) : Entity(id, tile)
+namespace CastleEscape.Game.World
 {
-    public bool IsOpen { get; set; }
+    /// <summary>The exit door tile. Closed at level start; only the mediator opens or closes it.</summary>
+    [DesignPattern("Mediator", "ConcreteColleague")]
+    public class ExitDoor : Entity
+    {
+        public ExitDoor(string id, GridPos tile) : base(id, tile)
+        {
+        }
+
+        public bool IsOpen { get; private set; }
+
+        public void Open()
+        {
+            IsOpen = true;
+        }
+
+        public void Close()
+        {
+            IsOpen = false;
+        }
+    }
 }

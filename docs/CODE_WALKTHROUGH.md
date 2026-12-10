@@ -107,7 +107,7 @@ For manually controlled time, read [GameRulesTests](../tests/CastleEscape.Game.T
 |---|---|
 | Collision and movement | [MovementRules](../src/CastleEscape.Game/World/MovementRules.cs), [PlayerMovement](../src/CastleEscape.Game/Sessions/PlayerMovement.cs) |
 | Item pickup and damage | [InteractionResolver](../src/CastleEscape.Game/World/InteractionResolver.cs) |
-| Levers, door and exits | [ExitMechanism](../src/CastleEscape.Game/World/ExitMechanism.cs) |
+| Levers, door and exits | [ExitMediator](../src/CastleEscape.Game/World/ExitMediator.cs) |
 | Power timers, stacks and speed calculations | [PowerManager](../src/CastleEscape.Game/Powers/PowerManager.cs) |
 | Character and item values | [content](../content) |
 | The twelve design patterns | [Pattern index](patterns/README.md) |

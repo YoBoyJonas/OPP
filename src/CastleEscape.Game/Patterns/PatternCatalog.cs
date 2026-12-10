@@ -78,7 +78,19 @@ public static class PatternCatalog
         new("chain-of-responsibility", "Chain of Responsibility", "Behavioral", "P2 (Chain of Responsibility)",
             "A player step passes many independent checks (map edge, wall, door, powers, other players) that must stay ordered and easy to extend.",
             "Chain of at least 4 handlers.",
-            "MovementRules passes a MoveRequest to BoundsHandler -> WallHandler -> DoorHandler -> AbilityHandler -> PlayerClaimHandler; the first refusal stops the chain."),    
+            "MovementRules passes a MoveRequest to BoundsHandler -> WallHandler -> DoorHandler -> AbilityHandler -> PlayerClaimHandler; the first refusal stops the chain."),
+        new("composite", "Composite", "Structural", "P2 (Composite, Flyweight, Mediator)",
+            "Water, pit and exit tiles form patches that clients want to count and query like a single tile.",
+            "Tree of leaves and composites; switch between the safe and the transparent variant.",
+            "IMapArea is implemented by TileArea (leaf) and MapRegion (composite); LevelRegions builds Level -> Water, Pits, Exit -> patches -> tiles, shown in the level preview. ITransparentMapArea is the transparent variant."),
+        new("flyweight", "Flyweight", "Structural", "P2 (Composite, Flyweight, Mediator)",
+            "A large grid would allocate one tile object per cell although most cells share the same terrain and obstacle.",
+            "Measure performance and memory with and without the pattern.",
+            "TileFactory hands out one shared Tile per terrain and obstacle; the position stays in the Grid cell. FlyweightDemo compares distinct objects, allocated bytes and time."),
+        new("mediator", "Mediator", "Behavioral", "P2 (Composite, Flyweight, Mediator)",
+            "Levers, the door and the exit must cooperate without knowing each other.",
+            "Mediator between at least 3 different classes.",
+            "ExitMediator coordinates Lever, ExitDoor and ExitZone: colleagues only report to IExitMediator, which holds the DOOR and exit rules."),
     ];
 
     public static IEnumerable<string> Keys => Infos.Select(i => i.Key);

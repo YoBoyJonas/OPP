@@ -45,6 +45,8 @@ Three ways, strongest first:
 | `Game:DoorMode` = `Latch` \| `HoldWhileActive` | appsettings | the D1 rule interpretation |
 | `Realtime:EnabledChannels` = `SignalR`, `Polling` | appsettings | Bridge: the same notifiers over either channel |
 | Serialization format | `Accept: application/xml` on a polled read | Adapter: the same message as JSON or XML |
+| Composite `mode` = `Safe` \| `Transparent` | `?mode=` on `POST /api/patterns/composite/demo`, or `-- composite --mode Transparent` in the console | Composite: safe has `Add` only on `MapRegion`; transparent puts it on every area and a tile throws. Code switch: [Composite.md](patterns/Composite.md) |
+| Flyweight `width`, `height` | `?width=500&height=500` on the demo, or `-- flyweight --width 500 --height 500` | Flyweight: tile objects, allocated bytes and time, naive vs shared |
 
 Other dev actions: `POST /api/dev/quickstart` (two players, characters picked, level 1 starting),
 `POST /api/dev/sessions/{sessionId}/undo` (Command), `POST .../players/{playerId}/powers`
@@ -57,8 +59,10 @@ Other dev actions: `POST /api/dev/quickstart` (two players, characters picked, l
 | Bridge vs Adapter | Adapter makes an *existing* incompatible API fit the interface we need, after the fact. Bridge is designed up front so two hierarchies grow independently. The polling path uses both — see [Bridge.md](patterns/Bridge.md). |
 | Bridge vs Strategy | A strategy is one swappable algorithm inside one object. In Bridge *both* sides are hierarchies: refined notifiers × channels. |
 
-Composite vs Decorator, State vs Strategy and Mediator vs Observer are P2 questions — see
-[P2_ROADMAP.md](P2_ROADMAP.md).
+| Composite vs Decorator | Both are recursive trees over one interface. Composite *groups* many children so a group answers like one item (a region counts its tiles). Decorator wraps exactly *one* object to *add behaviour* (sprint on top of a power). See [Composite.md](patterns/Composite.md). |
+| Mediator vs Observer | Observer broadcasts: the subject does not know or care who listens. Mediator coordinates: colleagues report to one object that knows them all and decides who does what (lever → mediator → door). See [Mediator.md](patterns/Mediator.md). |
+
+State vs Strategy is a P2 question for its owner — see [P2_ROADMAP.md](P2_ROADMAP.md).
 
 ## Facts worth having ready
 
