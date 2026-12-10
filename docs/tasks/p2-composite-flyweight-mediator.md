@@ -98,7 +98,7 @@ Then I1 and R1 run in the main checkout.
     returns a different one, `Copy()` shares instances, the demo's flyweight run allocates fewer bytes than the naive
     run. Existing generation, prototype and gameplay tests stay green.
 
-- [ ] **F2** (sonnet) `docs/patterns/Flyweight.md` (same shape as the other docs): intrinsic vs extrinsic state in this
+- [x] **F2** (sonnet) `docs/patterns/Flyweight.md` (same shape as the other docs): intrinsic vs extrinsic state in this
   game, the factory, why the cache lives per grid, and a measurement table filled from an actual demo run
   (`dotnet run --project src/CastleEscape.PatternDemos -- flyweight` will not list it until I1; call the demo from a
   test or a scratch console call, and state the machine and grid size).
