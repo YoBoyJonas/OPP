@@ -87,6 +87,31 @@ public class DevEndpointTests(ArenaFactory factory) : IClassFixture<ArenaFactory
     }
 
     [Fact]
+    public async Task Console_QueuesTheTypedCommands()
+    {
+        var (http, game) = await Quickstart();
+        var url = $"/api/dev/sessions/{game.SessionId}/players/{game.Players[0].PlayerId}/console";
+
+        var response = await http.PostAsJsonAsync(url, new ConsoleLineRequest("give swim; strategy predictive"), Api.Json, Api.Ct);
+
+        Assert.Equal(HttpStatusCode.Accepted, response.StatusCode);
+        Assert.Equal(2, (await response.Content.ReadFromJsonAsync<ConsoleLineResponse>(Api.Json, Api.Ct))!.Queued);
+        await Api.Eventually(async () => (await State(http, game.SessionId))!.Zombies.All(z => z.Strategy == MovementStrategyKind.Predictive) ? "ok" : null,
+            TimeSpan.FromSeconds(5));
+    }
+
+    [Fact]
+    public async Task Console_BadLine_Is400()
+    {
+        var (http, game) = await Quickstart();
+        var url = $"/api/dev/sessions/{game.SessionId}/players/{game.Players[0].PlayerId}/console";
+
+        var response = await http.PostAsJsonAsync(url, new ConsoleLineRequest("fly"), Api.Json, Api.Ct);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+    }
+
+    [Fact]
     public async Task SkipLevel_LoadsTheNextLevel()
     {
         var (http, game) = await Quickstart();

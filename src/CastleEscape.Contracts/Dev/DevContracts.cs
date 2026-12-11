@@ -20,6 +20,13 @@ public sealed record ZombieStrategyRequest(MovementStrategyKind Strategy);
 /// <param name="DurationSeconds">How long; default from the item or <c>Game:PowerDurationSeconds</c>.</param>
 public sealed record GivePowerRequest(PowerType Power, double? DurationSeconds = null);
 
+/// <summary>A line typed into the dev console, e.g. <c>move right; give sprint</c> (Interpreter pattern).</summary>
+/// <param name="Line">Statements separated by <c>;</c>.</param>
+public sealed record ConsoleLineRequest(string Line);
+
+/// <summary>How many commands the line was turned into and queued for the next tick.</summary>
+public sealed record ConsoleLineResponse(int Queued);
+
 /// <summary>Result of an undo request: the command undone, or null if there was nothing to undo.</summary>
 public sealed record UndoResponse(string? Undone);
 

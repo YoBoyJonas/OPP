@@ -71,6 +71,9 @@ public sealed class RestartExpression : IConsoleExpression
 [DesignPattern("Interpreter", "NonterminalExpression")]
 public sealed class SequenceExpression(IReadOnlyList<IConsoleExpression> statements) : IConsoleExpression
 {
+    /// <summary>The child expressions, in the order they were typed.</summary>
+    public IReadOnlyList<IConsoleExpression> Statements => statements;
+
     public IEnumerable<IGameCommand> Interpret(ConsoleContext context) => statements.SelectMany(s => s.Interpret(context));
 }
 

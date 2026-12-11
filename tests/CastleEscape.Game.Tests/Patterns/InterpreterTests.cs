@@ -2,6 +2,7 @@ using CastleEscape.Contracts;
 using CastleEscape.Game.Commands;
 using CastleEscape.Game.Configuration;
 using CastleEscape.Game.Content;
+using CastleEscape.Game.PatternDemos;
 using CastleEscape.Game.Sessions;
 using CastleEscape.Game.Tests.Sessions;
 
@@ -37,6 +38,16 @@ public class InterpreterTests
     {
         var ex = Assert.Throws<GameException>(() => ConsoleParser.Parse(line).Interpret(Context()).ToList());
         Assert.Equal(GameErrorCode.InvalidRequest, ex.Code);
+    }
+
+    [Theory]
+    [InlineData("move right; give sprint", 2)]
+    [InlineData("move right; fly", 0)]
+    public void Demo_ReportsHowManyCommandsWereQueued(string line, int expected)
+    {
+        var result = new InterpreterDemo().Run(new DemoOptions(new Dictionary<string, string> { ["line"] = line }));
+
+        Assert.Equal(expected, result.Evidence["queued"]);
     }
 
     [Fact]

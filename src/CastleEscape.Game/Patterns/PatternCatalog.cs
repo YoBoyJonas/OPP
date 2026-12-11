@@ -95,6 +95,10 @@ public static class PatternCatalog
             "Drawing the map, building network state and totalling a level are separate operations over the same items, levers and zombies.",
             "At least 3 visitor classes.",
             "MapMarkerVisitor (preview rows), SnapshotVisitor (tick state) and LevelStatisticsVisitor (counts and score) implement IEntityVisitor."),
+        new("interpreter", "Interpreter", "Behavioral", "P2 (Interpreter)",
+            "Commands typed in a console are text, but the game only executes IGameCommand objects.",
+            "Used for commands typed in a console.",
+            "ConsoleParser builds a tree of IConsoleExpression objects (4 terminal, 1 nonterminal); Interpret() turns it into commands. Used by the Dev console endpoint."),
     ];
 
     public static IEnumerable<string> Keys => Infos.Select(i => i.Key);

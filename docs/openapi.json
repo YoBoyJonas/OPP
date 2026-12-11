@@ -467,6 +467,71 @@
         }
       }
     },
+    "/api/dev/sessions/{sessionId}/players/{playerId}/console": {
+      "post": {
+        "tags": [
+          "Dev"
+        ],
+        "summary": "Type a line into the dev console",
+        "description": "Statements separated by \u0060;\u0060: \u0060move \u003Cdirection\u003E\u0060, \u0060give \u003Cpower\u003E\u0060, \u0060strategy \u003Ckind\u003E\u0060, \u0060restart\u0060 (Interpreter pattern). They become commands for the next tick, so \u0060/undo\u0060 works on them. A bad line queues nothing. Between levels queued commands are discarded.",
+        "operationId": "DevRunConsoleLine",
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "playerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsoleLineRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Accepted"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/dev/sessions/{sessionId}/skip-level": {
       "post": {
         "tags": [
@@ -1839,6 +1904,38 @@
         }
       }
     },
+    "/api/patterns/interpreter/demo": {
+      "post": {
+        "tags": [
+          "Patterns"
+        ],
+        "summary": "Interpreter: dev console language",
+        "description": "Parses \u0060line\u0060 into an expression tree, interprets it into commands, runs them for one tick and undoes the last one. A bad line is explained in the trace and queues nothing.",
+        "operationId": "DemoInterpreter",
+        "parameters": [
+          {
+            "name": "line",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "move right; give sprint; strategy bfs"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatternDemoResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/realtime/protocol": {
       "get": {
         "tags": [
@@ -2308,6 +2405,19 @@
           }
         },
         "description": "A command in a session\u0027s history (Command pattern)."
+      },
+      "ConsoleLineRequest": {
+        "required": [
+          "line"
+        ],
+        "type": "object",
+        "properties": {
+          "line": {
+            "type": "string",
+            "description": "Statements separated by \u0060;\u0060."
+          }
+        },
+        "description": "A line typed into the dev console, e.g. \u0060move right; give sprint\u0060 (Interpreter pattern)."
       },
       "Consumable": {
         "required": [

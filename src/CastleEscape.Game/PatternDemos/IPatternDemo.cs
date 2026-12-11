@@ -101,6 +101,7 @@ public static class PatternDemoCatalog
         new FlyweightDemo(),
         new MediatorDemo(),
         new VisitorDemo(),
+        new InterpreterDemo(),
     ];
 
     public static IPatternDemo? Find(string key) => All.FirstOrDefault(d => d.Key == key);

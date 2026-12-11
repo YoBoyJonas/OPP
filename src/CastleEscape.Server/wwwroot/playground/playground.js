@@ -148,6 +148,16 @@ function bindDevButtons(connection) {
   $("skip").onclick = () => dev("POST", `/sessions/${session.id}/skip-level`);
   $("setStrategy").onclick = () => dev("PUT", `/sessions/${session.id}/zombies/strategy`, { strategy: $("strategy").value });
   $("givePower").onclick = () => dev("POST", `/sessions/${session.id}/players/${session.playerId}/powers`, { power: $("power").value });
+  const runLine = async () => {
+    const line = $("consoleLine").value;
+    try {
+      await api("POST", `/api/dev/sessions/${session.id}/players/${session.playerId}/console`, { line });
+      addEvent(`> ${line}`);
+      $("consoleLine").value = "";
+    } catch (error) { showError(error); }
+  };
+  $("runLine").onclick = runLine;
+  $("consoleLine").onkeydown = (e) => { if (e.key === "Enter") runLine(); };
   $("setClone").onclick = async () => {
     const result = await dev("PUT", "/patterns/prototype-clone-mode", { mode: $("cloneMode").value });
     if (result) addEvent(`Prototype clone mode: ${result.mode} (applies on the next start or restart)`);

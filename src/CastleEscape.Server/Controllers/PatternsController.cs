@@ -119,6 +119,12 @@ public sealed class PatternsController : ControllerBase
     [HttpPost("visitor/demo", Name = "DemoVisitor")]
     public ActionResult<PatternDemoResponse> DemoVisitor() => Ok(Run("visitor"));
 
+    [HttpPost("interpreter/demo", Name = "DemoInterpreter")]
+    public ActionResult<PatternDemoResponse> DemoInterpreter([FromQuery] string line = InterpreterDemo.DefaultLine)
+    {
+        return Ok(Run("interpreter", ("line", line)));
+    }
+
     /// <summary>Runs a demo by key with the given options.</summary>
     private static PatternDemoResponse Run(string key, params (string Name, object? Value)[] options)
     {

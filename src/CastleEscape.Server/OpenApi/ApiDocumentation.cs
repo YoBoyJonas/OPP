@@ -188,6 +188,9 @@ public static class ApiDocumentation
             "Two players step on the levers and reach the exit; traces every message that goes through ExitMediator."),
         ["DemoVisitor"] = new("Visitor: three operations, same entities",
             "Runs MapMarkerVisitor, SnapshotVisitor and LevelStatisticsVisitor over the tutorial level."),
+        ["DemoInterpreter"] = new("Interpreter: dev console language",
+            "Parses `line` into an expression tree, interprets it into commands, runs them for one tick and undoes the last one. "
+                + "A bad line is explained in the trace and queues nothing."),
         ["DevGetLevelProxyMode"] = new("Get active level proxy"),
         ["DevSetLevelProxyMode"] = new("Switch active level proxy", "Protection, AddedFunctionality or LazyCreation. Takes effect on the next generation.", Errors: [Status400BadRequest]),
 
@@ -218,6 +221,12 @@ public static class ApiDocumentation
         ["DevGivePower"] = new("Give a player a power",
             "Jump, Sprint or Swim, as if an item had been picked up: stacks and starts combos (Decorator "
                 + "pattern). Undoable.",
+            Success: Status202Accepted,
+            Errors: [Status400BadRequest, Status404NotFound]),
+        ["DevRunConsoleLine"] = new("Type a line into the dev console",
+            "Statements separated by `;`: `move <direction>`, `give <power>`, `strategy <kind>`, `restart` (Interpreter "
+                + "pattern). They become commands for the next tick, so `/undo` works on them. A bad line queues nothing. "
+                + "Between levels queued commands are discarded.",
             Success: Status202Accepted,
             Errors: [Status400BadRequest, Status404NotFound]),
         ["DevSkipLevel"] = new("Complete the current level",

@@ -41,6 +41,13 @@ public sealed class DevController(DevActions dev) : ControllerBase
         return Accepted();
     }
 
+    [HttpPost("sessions/{sessionId:guid}/players/{playerId:guid}/console", Name = "DevRunConsoleLine")]
+    public ActionResult<ConsoleLineResponse> RunConsoleLine([FromRoute] Guid sessionId, [FromRoute] Guid playerId, [FromBody] ConsoleLineRequest request)
+    {
+        var queued = dev.RunConsoleLine(sessionId, playerId, request.Line);
+        return Accepted(queued);
+    }
+
     [HttpPost("sessions/{sessionId:guid}/skip-level", Name = "DevSkipLevel")]
     public IActionResult SkipLevel([FromRoute] Guid sessionId)
     {

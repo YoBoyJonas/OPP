@@ -41,6 +41,9 @@ public sealed class DevActions(SessionRegistry registry, ContentCatalog catalog,
 
     public void SkipLevel(Guid sessionId) => registry.Get(sessionId).SkipLevel();
 
+    public ConsoleLineResponse RunConsoleLine(Guid sessionId, Guid playerId, string? line) =>
+        new(registry.Get(sessionId).RunConsoleLine(playerId, line));
+
     public CloneModeDto GetLevelProxyMode() => new(patterns.LevelProxyMode.ToString());
 
     public CloneModeDto SetLevelProxyMode(string mode)
