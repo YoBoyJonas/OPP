@@ -8,7 +8,7 @@ using CastleEscape.Game.World;
 namespace CastleEscape.Game.Sessions;
 
 /// <summary>
-/// Turns the runtime world into protocol DTOs. The only place that does so (seam for the P2 Visitor).
+/// Turns the runtime world into protocol DTOs. The only place that does so Entities are converted by <see cref="SnapshotVisitor"/>.
 /// </summary>
 public static class SnapshotMapper
 {
@@ -23,11 +23,16 @@ public static class SnapshotMapper
     {
         var players = slots.Where(s => s.Entity is not null).ToList();
         var visible = viewRadius > 0 ? VisibleTiles(level.Grid, players.Select(s => s.Entity!.Tile), viewRadius) : null;
+        // Not level.Accept: fog of war lets only the entities in view be visited.
+        var snapshot = new SnapshotVisitor();
+        foreach (var item in InView(level.Items, visible)) item.Accept(snapshot);
+        foreach (var lever in InView(level.Levers, visible)) lever.Accept(snapshot);
+        foreach (var zombie in InView(level.Zombies, visible)) zombie.Accept(snapshot);
         return new(sessionId, seq, tick, phase, level.Index, level.Door is { IsOpen: true },
             players.Select(s => ToPlayerState(s, s.Entity!)).ToArray(),
-            InView(level.Zombies, visible).Select(ToZombieState).ToArray(),
-            InView(level.Items, visible).Select(ToItemState).ToArray(),
-            InView(level.Levers, visible).Select(l => new LeverStateDto(l.Id, l.Tile.X, l.Tile.Y, l.IsActive)).ToArray(),
+            snapshot.Zombies,
+            snapshot.Items,
+            snapshot.Levers,
             visible is null ? null : FogRows(level.Grid, visible));
     }
 
@@ -140,13 +145,4 @@ public static class SnapshotMapper
 
     private static ActivePowerDto[] ToPowers(PlayerEntity p) =>
         p.Powers.Active.OrderBy(a => a.Power).Select(a => new ActivePowerDto(a.Power, Math.Round(a.RemainingSeconds, 2), a.Level)).ToArray();
-
-    private static ZombieStateDto ToZombieState(ZombieEntity z)
-    {
-        var (x, y) = z.RenderPosition;
-        return new ZombieStateDto(z.Id, z.Definition.Id, z.Tile.X, z.Tile.Y, Math.Round(x, 3), Math.Round(y, 3), z.Facing, z.Strategy.Kind);
-    }
-
-    private static ItemStateDto ToItemState(ItemEntity i) =>
-        new(i.Id, i.Definition.Id, Enum.Parse<ItemKind>(i.Kind.ToString()), i.Definition.Grant?.Power, i.Tile.X, i.Tile.Y);
 }

@@ -186,6 +186,8 @@ public static class ApiDocumentation
             "Fills a `width` x `height` grid with and without TileFactory and compares distinct tile objects, allocated bytes and time."),
         ["DemoMediator"] = new("Mediator: levers, door and exit",
             "Two players step on the levers and reach the exit; traces every message that goes through ExitMediator."),
+        ["DemoVisitor"] = new("Visitor: three operations, same entities",
+            "Runs MapMarkerVisitor, SnapshotVisitor and LevelStatisticsVisitor over the tutorial level."),
         ["DevGetLevelProxyMode"] = new("Get active level proxy"),
         ["DevSetLevelProxyMode"] = new("Switch active level proxy", "Protection, AddedFunctionality or LazyCreation. Takes effect on the next generation.", Errors: [Status400BadRequest]),
 

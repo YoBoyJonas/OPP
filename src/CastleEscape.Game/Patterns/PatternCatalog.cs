@@ -91,6 +91,10 @@ public static class PatternCatalog
             "Levers, the door and the exit must cooperate without knowing each other.",
             "Mediator between at least 3 different classes.",
             "ExitMediator coordinates Lever, ExitDoor and ExitZone: colleagues only report to IExitMediator, which holds the DOOR and exit rules."),
+        new("visitor", "Visitor", "Behavioral", "P2 (Visitor)",
+            "Drawing the map, building network state and totalling a level are separate operations over the same items, levers and zombies.",
+            "At least 3 visitor classes.",
+            "MapMarkerVisitor (preview rows), SnapshotVisitor (tick state) and LevelStatisticsVisitor (counts and score) implement IEntityVisitor."),
     ];
 
     public static IEnumerable<string> Keys => Infos.Select(i => i.Key);

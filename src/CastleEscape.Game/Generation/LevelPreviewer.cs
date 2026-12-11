@@ -47,10 +47,13 @@ public sealed class LevelPreviewer(ContentCatalog catalog, GameOptions game, Gen
 
         var errors = LevelValidator.Validate(level, generation.MinZombieDistanceFromStart);
         var layout = SnapshotMapper.ToLayout(Guid.Empty, level);
+        var statistics = new LevelStatisticsVisitor();
+        level.Accept(statistics);
         return new LevelPreviewResponse(index, level.Theme, builder, seed, level.Seed, level.Grid.Width, level.Grid.Height,
             layout.Rows, layout.Obstacles,
             level.Zombies.Select(z => new PreviewZombieDto(z.Id, z.Definition.Id, z.GetType().Name, z.Strategy.Kind, z.Tile.X, z.Tile.Y)).ToArray(),
-            errors.Count == 0, errors.ToArray(), ToDto(LevelRegions.Build(level)));
+            errors.Count == 0, errors.ToArray(), ToDto(LevelRegions.Build(level)),
+            ToDto(statistics));
     }
 
     private static PreviewRegionDto ToDto(IMapArea area)
@@ -64,6 +67,12 @@ public sealed class LevelPreviewer(ContentCatalog catalog, GameOptions game, Gen
             }
         }
         return new PreviewRegionDto(area.Name, area.TileCount(), children.ToArray());
+    }
+
+    private static PreviewStatisticsDto ToDto(LevelStatisticsVisitor statistics)
+    {
+        return new PreviewStatisticsDto(statistics.HealthItems, statistics.RewardItems, statistics.PowerItems,
+            statistics.Levers, statistics.Zombies, statistics.AvailableScore, statistics.AvailableHealth);
     }
 
     public IReadOnlyList<string> Presets() => PresetMaps.Available();

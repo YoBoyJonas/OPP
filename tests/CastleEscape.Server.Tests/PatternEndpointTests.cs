@@ -23,7 +23,7 @@ public class PatternEndpointTests(WebApplicationFactory<Program> factory) : ICla
     [Fact]
     public async Task UnknownPattern_Is404()
     {
-        var response = await factory.CreateClient().GetAsync("/api/patterns/visitor", Api.Ct);
+        var response = await factory.CreateClient().GetAsync("/api/patterns/no-such-pattern", Api.Ct);
 
         Assert.Equal(System.Net.HttpStatusCode.NotFound, response.StatusCode);
     }

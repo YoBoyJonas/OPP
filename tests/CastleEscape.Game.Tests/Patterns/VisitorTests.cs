@@ -1,4 +1,5 @@
 using CastleEscape.Contracts;
+using CastleEscape.Contracts.Realtime;
 using CastleEscape.Game.Content;
 using CastleEscape.Game.Generation.Themes;
 using CastleEscape.Game.Items;
@@ -173,5 +174,44 @@ public class VisitorTests
         level.AddZombie(Zombie("zombie-1", new GridPos(3, 0)));
 
         Assert.Equal(SnapshotMapper.ToRows(level), SnapshotMapper.ToRows(level.DeepClone()));
+    }
+
+    [Fact]
+    public void SnapshotVisitor_BuildsOneDtoPerEntity()
+    {
+        var level = NewLevel();
+        ItemSpawners.Spawn(level, PowerItemOf(PowerType.Jump), new GridPos(1, 1));
+        level.AddLever(new Lever("lever-1", new GridPos(2, 1)));
+        level.AddZombie(Zombie("zombie-1", new GridPos(3, 1)));
+
+        var snapshot = new SnapshotVisitor();
+        level.Accept(snapshot);
+
+        var item = Assert.Single(snapshot.Items);
+        Assert.Equal((ItemKind.Power, PowerType.Jump, 1, 1), (item.Kind, item.Power, item.X, item.Y));
+        Assert.Equal("lever-1", Assert.Single(snapshot.Levers).Id);
+        Assert.Equal("zombie-1", Assert.Single(snapshot.Zombies).Id);
+    }
+
+    [Fact]
+    public void LevelStatisticsVisitor_CountsEntitiesAndAddsUpTheirValues()
+    {
+        var level = NewLevel();
+        var reward = Item(ConsumableKind.Reward);
+        var health = Item(ConsumableKind.Health);
+        ItemSpawners.Spawn(level, reward, new GridPos(1, 1));
+        ItemSpawners.Spawn(level, reward, new GridPos(2, 1));
+        ItemSpawners.Spawn(level, health, new GridPos(3, 1));
+        ItemSpawners.Spawn(level, Item(ConsumableKind.Power), new GridPos(4, 1));
+        level.AddLever(new Lever("lever-1", new GridPos(5, 1)));
+        level.AddZombie(Zombie("zombie-1", new GridPos(6, 1)));
+
+        var statistics = new LevelStatisticsVisitor();
+        level.Accept(statistics);
+
+        Assert.Equal((1, 2, 1), (statistics.HealthItems, statistics.RewardItems, statistics.PowerItems));
+        Assert.Equal((1, 1), (statistics.Levers, statistics.Zombies));
+        Assert.Equal(2 * reward.ScoreValue, statistics.AvailableScore);
+        Assert.Equal(health.HealthValue, statistics.AvailableHealth);
     }
 }

@@ -116,6 +116,9 @@ public sealed class PatternsController : ControllerBase
     [HttpPost("mediator/demo", Name = "DemoMediator")]
     public ActionResult<PatternDemoResponse> DemoMediator() => Ok(Run("mediator"));
 
+    [HttpPost("visitor/demo", Name = "DemoVisitor")]
+    public ActionResult<PatternDemoResponse> DemoVisitor() => Ok(Run("visitor"));
+
     /// <summary>Runs a demo by key with the given options.</summary>
     private static PatternDemoResponse Run(string key, params (string Name, object? Value)[] options)
     {

@@ -1817,6 +1817,28 @@
         }
       }
     },
+    "/api/patterns/visitor/demo": {
+      "post": {
+        "tags": [
+          "Patterns"
+        ],
+        "summary": "Visitor: three operations, same entities",
+        "description": "Runs MapMarkerVisitor, SnapshotVisitor and LevelStatisticsVisitor over the tutorial level.",
+        "operationId": "DemoVisitor",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatternDemoResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/realtime/protocol": {
       "get": {
         "tags": [
@@ -3318,7 +3340,8 @@
           "zombies",
           "valid",
           "validationErrors",
-          "regions"
+          "regions",
+          "statistics"
         ],
         "type": "object",
         "properties": {
@@ -3410,6 +3433,10 @@
           "regions": {
             "description": "The map as a Composite tree: Level, then Water and Pits (one sub-region per patch) and Exit.",
             "$ref": "#/components/schemas/PreviewRegionDto"
+          },
+          "statistics": {
+            "description": "Entity counts and the score and lives on offer (Visitor).",
+            "$ref": "#/components/schemas/PreviewStatisticsDto"
           }
         },
         "description": "A level built without a session, for previewing (\u0060GET /api/levels/{index}/preview\u0060)."
@@ -4236,6 +4263,84 @@
           }
         },
         "description": "A map region in a preview; a single tile has no children."
+      },
+      "PreviewStatisticsDto": {
+        "required": [
+          "healthItems",
+          "rewardItems",
+          "powerItems",
+          "levers",
+          "zombies",
+          "availableScore",
+          "availableHealth"
+        ],
+        "type": "object",
+        "properties": {
+          "healthItems": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Number of health items.",
+            "format": "int32"
+          },
+          "rewardItems": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Number of reward items.",
+            "format": "int32"
+          },
+          "powerItems": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Number of power items.",
+            "format": "int32"
+          },
+          "levers": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Number of levers.",
+            "format": "int32"
+          },
+          "zombies": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Number of zombies.",
+            "format": "int32"
+          },
+          "availableScore": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The score for collecting every reward item.",
+            "format": "int32"
+          },
+          "availableHealth": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The lives all health items together can restore.",
+            "format": "int32"
+          }
+        },
+        "description": "What a previewed level holds."
       },
       "PreviewZombieDto": {
         "required": [
